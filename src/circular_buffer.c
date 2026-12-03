@@ -35,6 +35,8 @@ int circ_buffer_pop(circular_buffer_t *buffer, uint8_t *data,
     /*rotate the write_ptr around in case of reaching the end*/
     buffer->read_ptr %= buffer->size;
   }
+
+  return 0;
 }
 
 void circ_buffer_clear(circular_buffer_t *buffer) {
