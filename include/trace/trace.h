@@ -3,14 +3,15 @@
 
 #include <stdint.h>
 
-#define MAX_DTC_IDS (100)
+#define MAX_DTC_IDS (15)
+#define MAX_DTC_PER_ID (10)
 
 /**
  * \brief Pointer types to reference read/write handlers.
  */
-typedef void (*write_handler_t)(void *);
-typedef void (*read_handler_t)(void *);
-typedef void (*erase_handler_t)(void *);
+typedef int (*write_handler_t)(uint8_t *data, int size);
+typedef int (*read_handler_t)(uint8_t *data, int size);
+typedef int (*erase_handler_t)(void);
 
 /**
  * \brief Dtc id pointer type
@@ -20,8 +21,8 @@ typedef uint32_t LTr_dtc_id_t;
 /**
  * \brief register
  */
-#define LTr_register_dtc(pointer, type)                                        \
-  LTr_register_dtc_impl(((uint8_t *)pointer, sizeof(type))
+#define LTr_register_dtc(pointer, type, debounce_max_count)                    \
+  LTr_register_dtc_impl((uint8_t *)pointer, sizeof(type), debounce_max_count)
 
 /**
  * \brief Enum representing the sucess status of a DTC event.
@@ -81,7 +82,8 @@ int LTr_init(LTr_config_t *config);
  * \returns the id of the registered dtc if it was sucessfull, and -1 if it
  * failed.
  */
-int LTr_register_dtc_impl(uint8_t *data_frame, const uint32_t length);
+int LTr_register_dtc_impl(uint8_t *data_frame, const uint32_t length,
+                          const uint32_t debounce_max_count);
 
 /**
  * \brief Registers a dtc event.
@@ -93,5 +95,10 @@ int LTr_register_dtc_impl(uint8_t *data_frame, const uint32_t length);
  * \returns the status/error code.
  */
 int LTr_capture(const LTr_dtc_id_t id, const LTr_dtc_ev_status_e status);
+
+/**
+ * \brief prints the internal dtc buffer for debugging
+ */
+void LTr_print_dtc_buffer(void);
 
 #endif // libtrace_H_

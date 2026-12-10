@@ -18,7 +18,7 @@ static int init_circular_buffer(void **state) {
 static void buffer_write_test(void **state) {
   (void)state;
 
-  uint32_t size_before = buffer.write_ptr - buffer.read_ptr;
+  uint32_t size_before = circ_buffer_length(&buffer);
   uint8_t values[test_size];
 
   for (uint8_t i = 0; i < test_size; i++) {
@@ -31,14 +31,14 @@ static void buffer_write_test(void **state) {
     assert_int_equal(buffer.buffer[i], values[i]);
   }
 
-  uint32_t size_after = buffer.write_ptr - buffer.read_ptr;
-  assert_int_equal(size_after, size_before + test_size);
+  uint32_t size_after = circ_buffer_length(&buffer);
+  assert_int_equal(size_after, size_before + test_size / buffer.size_of_data);
 }
 
 static void buffer_read_test(void **state) {
   (void)state;
 
-  uint32_t size_before = buffer.write_ptr - buffer.read_ptr;
+  uint32_t size_before = circ_buffer_length(&buffer);
   uint8_t values[test_size];
 
   circ_buffer_pop(&buffer, values, test_size);
@@ -47,8 +47,8 @@ static void buffer_read_test(void **state) {
     assert_int_equal(i, values[i]);
   }
 
-  uint32_t size_after = buffer.write_ptr - buffer.read_ptr;
-  assert_int_equal(size_after, size_before - test_size);
+  uint32_t size_after = circ_buffer_length(&buffer);
+  assert_int_equal(size_after, size_before - test_size / buffer.size_of_data);
 }
 
 static void buffer_erase_test(void **state) {

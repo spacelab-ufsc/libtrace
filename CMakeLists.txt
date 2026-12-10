@@ -15,8 +15,6 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 	set(CMAKE_BUILD_TYPE MinSizeRel CACHE STRING "Build type" FORCE)
 endif()
 
-add_subdirectory(tests)
-
 file(GLOB LIBTRACE_SOURCES CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/src/*.c)
 
 add_library(trace STATIC ${LIBTRACE_SOURCES})
@@ -29,3 +27,9 @@ target_compile_options(trace PRIVATE
 	-ffreestanding -fno-common
 	-ffunction-sections -fdata-sections
 )
+
+option(BUILD_TESTING "Build tests" ON)
+
+if(BUILD_TESTING)
+    add_subdirectory(tests)
+endif()
