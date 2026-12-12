@@ -1,5 +1,6 @@
 #include "circular_buffer.h"
 #include "internal.h"
+#include "platform/lock.h"
 #include "stdio.h"
 #include "trace/trace.h"
 
@@ -54,6 +55,9 @@ int LTr_capture(const LTr_dtc_id_t id, const LTr_dtc_ev_status_e status) {
     return 0;
   }
 
+  /*disables all interrupts so the data frame isnt written to during a read*/
+  LTr_lock();
+
   frame->debounce_count = 0;
 
   uint8_t *data = frame->data_frame;
@@ -61,6 +65,7 @@ int LTr_capture(const LTr_dtc_id_t id, const LTr_dtc_ev_status_e status) {
 
   circ_buffer_push(&(dtc_buffers[id]), data, length);
 
+  LTr_unlock();
   return 0;
 }
 
