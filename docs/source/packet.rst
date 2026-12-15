@@ -2,6 +2,31 @@
 Packet Structure
 ****************
 
+DTC record
+==========
+
+Each :term:`DTC record` is a fixed-size entry in the :term:`event memory`:
+
+``seq | dtc_id | timestamp | occurrences | freeze frame | crc``
+
+``seq``
+   Sequence number. The highest valid one marks the head after a reboot.
+``dtc_id``
+   The :term:`DTC` this record belongs to.
+``timestamp``
+   Value of the ``timestamp()`` hook when the DTC was confirmed.
+``occurrences``
+   Number of failures seen while the DTC stayed confirmed.
+``freeze frame``
+   Copy of the variables in the :term:`freeze frame` table.
+``crc``
+   Checksum. Records that fail it are skipped at :c:func:`ltr_init`.
+
+Field widths are not final.
+
+Layout
+======
+
 
 .. mermaid::
    

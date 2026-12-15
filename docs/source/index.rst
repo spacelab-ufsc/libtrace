@@ -12,10 +12,12 @@ integrated into resource-constrained embedded systems.
 
     overview
     getting_started
+    configuration
     packet
     storage
     api
     examples
+    glossary
     references
 
 For any questions or further details, refer to the relevant documentation or
