@@ -18,6 +18,7 @@ integrated into resource-constrained embedded systems.
     api
     examples
     glossary
+    open_questions
     references
 
 For any questions or further details, refer to the relevant documentation or

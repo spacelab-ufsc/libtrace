@@ -16,9 +16,13 @@ title = "Libtrace"
 
 numfig = True
 extensions = [
+    "sphinx.ext.todo",
     "sphinxcontrib.bibtex",
     "sphinxcontrib.mermaid"
 ]
+
+# FIXME/TODO notes are shown in place and collected in open_questions.rst.
+todo_include_todos = True
 
 templates_path = ["_templates"]
 exclude_patterns = []
@@ -42,6 +46,8 @@ mermaid_height = "auto"
 
 mermaid_init_config = {
     "startOnLoad": False,
+    # Space between blocks in block diagrams (also pads inside each block).
+    "block": {"padding": 12},
     "packet": {
         # One 32-bit word per row, as in RFC-style packet diagrams. The bit
         # width keeps a full row (32 * 22px) within the content column.

@@ -1,6 +1,6 @@
-*************
+*********************
 Configuration (draft)
-*************
+*********************
 
 libtrace is configured in two places:
 
@@ -29,3 +29,8 @@ passed with ``-DLTR_CONFIG_FILE="my_ltr_config.h"``.
      - RAM queue size (records waiting for :c:func:`ltr_process`)
    * - ``LTR_FREEZE_FRAME_MAX``
      - Maximum :term:`freeze frame` size in bytes
+   * - ``LTR_TIMESTAMP_T``
+     - Type of :c:type:`ltr_timestamp_t`, stored in every record. Defaults
+       to ``uint32_t``: seconds wrap after 136 years, milliseconds after
+       49 days. Use ``uint64_t`` if that is not enough; every record grows
+       by 4 bytes.
