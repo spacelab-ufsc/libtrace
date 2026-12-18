@@ -16,7 +16,7 @@ static int _write_handler(uint8_t *data, int size) { return 0; }
 
 static int _read_handler(uint8_t *data, int size) { return 0; }
 
-static int _erase_handler(void) { return 0; }
+static int _erase_handler(uint32_t sector) { return 0; }
 
 LTr_config_t config = {
     .write_handler = _write_handler,

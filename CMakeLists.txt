@@ -20,7 +20,8 @@ file(GLOB LIBTRACE_SOURCES CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/src/*.c)
 add_library(trace STATIC ${LIBTRACE_SOURCES})
 add_library(libtrace::trace ALIAS trace)
 
-target_include_directories(trace PUBLIC ${PROJECT_SOURCE_DIR}/include)
+target_include_directories(trace PUBLIC ${PROJECT_SOURCE_DIR}/include PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
 target_compile_options(trace PRIVATE
 	-Wall -Wextra -Wpedantic -Wshadow -Wconversion
