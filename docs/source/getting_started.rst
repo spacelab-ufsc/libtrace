@@ -16,8 +16,6 @@ A minimal setup with an external FRAM as the :term:`event memory`:
        .mem_size     = 32768,
        .block_size   = 4096,
        .write_unit   = 1,
-       .lock         = irq_lock,
-       .unlock       = irq_unlock,
        .timestamp    = mission_time,
        .dtcs         = dtc_table,
        .dtc_count    = DTC_COUNT,
@@ -26,7 +24,7 @@ A minimal setup with an external FRAM as the :term:`event memory`:
        .full_policy  = LTR_OVERWRITE_OLDEST,
    };
 
-   if (ltr_init(&trace, &trace_cfg) < 0) {
+   if (ltr_init(&trace, &trace_cfg) != ERRNO_SUCCESS) {
        /* invalid configuration or storage failure */
    }
 
@@ -35,9 +33,12 @@ A minimal setup with an external FRAM as the :term:`event memory`:
                      vbat < VBAT_MIN ? LTR_FAILED : LTR_PASSED);
 
    /* In the main loop or a low-priority task */
-   if (ltr_process(&trace) == LTR_EIO) {
+   if (ltr_process(&trace) == ERRNO_DRIVER_FAILED) {
        /* record kept in the queue; retried on the next call */
    }
+
+No lock hooks are needed: libtrace masks interrupts itself on Cortex-M and
+RISC-V (see :ref:`platform-lock`).
 
 See :doc:`configuration` for the build-time limits and :doc:`api` for every
 field of :c:type:`ltr_config_t`.

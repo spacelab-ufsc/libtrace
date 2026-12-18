@@ -77,7 +77,8 @@ ground.
 - :c:func:`ltr_capture` can be called any number of times, by any number of
   tasks and interrupts, each reporting its own :term:`DTCs <DTC>`. It only
   touches RAM: it runs the :term:`debounce` and, when a DTC is confirmed,
-  queues a :term:`DTC record`. The ``lock`` hook serializes concurrent calls.
+  queues a :term:`DTC record`. Concurrent calls are serialized by the
+  :ref:`platform lock <platform-lock>`, which masks interrupts.
 - :c:func:`ltr_process` runs later, from a single task or the main loop, and
   writes every queued record to the :term:`event memory` in one pass. It is
   the only function that writes there, so slow storage never delays a

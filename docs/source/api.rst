@@ -5,6 +5,19 @@ API Reference (draft)
 Functions and types use the ``ltr_`` prefix; macros and constants use
 ``LTR_``. Public types are typedefs ending in ``_t``.
 
+The error codes (`Errors`_) and the critical section
+(:ref:`platform-lock`) follow the implementation on the
+``10-errno-implementation`` branch. The rest of this page is still the
+target design.
+
+.. todo::
+
+   **FIXME (API naming):** the implementation uses ``LTr_`` for functions
+   and types (``LTr_init``, ``LTr_capture``, ``LTr_config_t``),
+   ``LTR_CAPTURE_PASSED``/``LTR_CAPTURE_FAILED`` for results, and
+   ``ERRNO_`` for error codes, while this page uses ``ltr_``/``LTR_``. Pick
+   one convention and align code and docs.
+
 See :doc:`overview` for how the pieces fit together and :doc:`glossary` for
 the terms used here. Undecided points are marked **FIXME** and collected in
 :doc:`open_questions`.
@@ -12,56 +25,131 @@ the terms used here. Undecided points are marked **FIXME** and collected in
 Errors
 ======
 
-.. c:type:: ltr_err_t
+Error codes are defined in ``include/errno.h`` (branch
+``10-errno-implementation``). Each code is an unsigned macro; zero means
+success, and the high nibble groups codes by the layer that failed.
 
-   ``typedef int16_t ltr_err_t;``
+.. code-block:: c
 
-   Return type of every libtrace function that can fail, and of the storage
-   callbacks. ``LTR_OK`` (zero) means success; every error is negative, so
-   callers can test ``err < 0``.
+   #include <errno.h>   /* libtrace's include/errno.h, see FIXME below */
 
-   The codes are members of an anonymous ``enum``. Under MISRA C:2012 the
-   constants of an anonymous enum have an essentially signed type, so
-   comparing and switching on an :c:type:`ltr_err_t` needs no casts. A fixed
-   width type is used instead of ``int`` (MISRA C:2012 Dir 4.6).
-
-   .. code-block:: c
-
-      typedef int16_t ltr_err_t;
-
-      enum {
-          LTR_OK      =  0,
-          LTR_EINVAL  = -1,
-          LTR_EIO     = -2,
-          LTR_ENODATA = -3,
-          LTR_EFULL   = -4
-      };
+   if (err != ERRNO_SUCCESS) {
+       log("libtrace: %s", errno_to_string(err));
+   }
 
 .. list-table::
    :header-rows: 1
-   :widths: 25 75
+   :widths: 35 10 55
 
    * - Code
+     - Value
      - Meaning
-   * - ``LTR_OK``
+   * - ``ERRNO_SUCCESS``
+     - ``0x00``
      - Success.
-   * - ``LTR_EINVAL``
+   * - **Driver** (``0x1x``)
+     -
+     - Raised by the storage callbacks or the driver below them.
+   * - ``ERRNO_DRIVER_NO_PORT``
+     - ``0x11``
+     - The driver has no port (peripheral instance) for the request.
+   * - ``ERRNO_DRIVER_NO_PARAMETER``
+     - ``0x12``
+     - A required driver parameter is missing.
+   * - ``ERRNO_DRIVER_FAILED``
+     - ``0x13``
+     - The driver operation failed (e.g. a ``read``, ``write`` or ``erase``
+       callback returned an error).
+   * - ``ERRNO_DRIVER_UNINITIALIZED``
+     - ``0x14``
+     - The driver was used before being initialized.
+   * - ``ERRNO_DRIVER_NO_HW_IMPL``
+     - ``0x15``
+     - No hardware implementation exists for this target.
+   * - **Device** (``0x2x``)
+     -
+     - Raised by the external memory device itself.
+   * - ``ERRNO_DEVICE_FAILED_CONFIG``
+     - ``0x21``
+     - The device could not be configured.
+   * - ``ERRNO_DEVICE_FAILED_COM``
+     - ``0x22``
+     - Communication with the device failed (bus error, no answer).
+   * - **Miscellaneous** (``0x8x``)
+     -
+     - Raised by libtrace itself.
+   * - ``ERRNO_MISC_INVALID_ARG``
+     - ``0x81``
      - Invalid argument or configuration: a ``NULL`` pointer, an unknown DTC
        id, or a layout that breaks the rules in :ref:`storage-blocks`.
-   * - ``LTR_EIO``
-     - A storage callback (``read``, ``write`` or ``erase``) returned an
-       error.
-   * - ``LTR_ENODATA``
-     - Nothing is stored.
-   * - ``LTR_EFULL``
-     - A record was dropped: the RAM queue was full (:c:func:`ltr_capture`),
-       or the event memory was full under ``LTR_KEEP_FIRST``
-       (:c:func:`ltr_process`). Dropped records are counted in
-       :c:type:`ltr_stats_t`.
+   * - ``ERRNO_MISC_FAILED_ALLOC``
+     - ``0x82``
+     - A static resource is exhausted (e.g. the DTC table is full).
+   * - ``ERRNO_MISC_UNSUPPORTED_OP``
+     - ``0x83``
+     - The operation is not supported in this configuration.
+   * - ``ERRNO_MISC_UNKNOWN``
+     - ``0x84``
+     - Unspecified error.
+   * - ``ERRNO_MISC_TIMEOUT``
+     - ``0x85``
+     - An operation did not complete in time.
 
-Every function returns ``LTR_EINVAL`` when a pointer argument is ``NULL``.
-MISRA C:2012 Rule 17.7 requires the return value to be used; where an error
-is deliberately ignored (e.g. in an ISR), cast the call to ``(void)``.
+.. c:function:: const char *errno_to_string(long error_code)
+
+   Returns the macro name of ``error_code`` as a string (e.g.
+   ``"ERRNO_DRIVER_FAILED"``), or ``"UNKNOWN_ERROR_CODE"`` for a value not in
+   the table. ``static inline`` in the header, so it costs nothing unless
+   called. Meant for logs and the debug console.
+
+Every function returns ``ERRNO_MISC_INVALID_ARG`` when a pointer argument is
+``NULL``. MISRA C:2012 Rule 17.7 requires the return value to be used; where
+an error is deliberately ignored (e.g. in an ISR), cast the call to
+``(void)``.
+
+.. c:type:: ltr_err_t
+
+   Return type used in the signatures on this page for functions that can
+   fail. It is not defined in the code yet: the implemented functions return
+   ``int``.
+
+.. todo::
+
+   **FIXME (error codes not wired in):** the implemented functions
+   (``LTr_init``, ``LTr_register_dtc_impl``, ``LTr_capture``,
+   ``circ_buffer_push``/``pop``) still return ``0`` or ``-1`` and do not use
+   ``errno.h``. Decide which code each failure returns and replace the
+   ``-1`` returns.
+
+.. todo::
+
+   **FIXME (missing codes):** the earlier design had two conditions with no
+   ``ERRNO_*`` equivalent yet:
+
+   - *nothing is stored* (:c:func:`ltr_last` on an empty memory);
+   - *a record was dropped* because the RAM queue or the event memory was
+     full (:c:func:`ltr_capture`, :c:func:`ltr_process`).
+
+   Options: add ``ERRNO_MISC_NO_DATA`` and ``ERRNO_MISC_FULL``, or reuse
+   ``ERRNO_MISC_FAILED_ALLOC`` for the full case. Their uses on this page are
+   marked *(no code yet)*.
+
+.. todo::
+
+   **FIXME (error type and header name):**
+
+   - The macros are unsigned (``0x13U``) but functions return ``int`` and
+     :c:func:`errno_to_string` takes ``long``: mixing essential types breaks
+     MISRA C:2012 Rule 10.3. Options: a ``typedef uint8_t ltr_err_t;``
+     used everywhere, or an ``enum``. The previous draft used
+     ``typedef int16_t ltr_err_t`` with negative codes so callers could test
+     ``err < 0``; with positive codes the test is ``err != ERRNO_SUCCESS``.
+   - ``include/errno.h`` is on the public include path, so it shadows the C
+     library's ``<errno.h>`` in every file that links ``libtrace::trace``.
+     The ``ERRNO_`` prefix may also clash with application code. Consider
+     ``include/trace/errno.h`` (included as ``<trace/errno.h>``) and an
+     ``LTR_`` prefix.
+   - ``ERRNO_STRUNGIFY`` (sic) is defined but unused.
 
 Types
 =====
@@ -162,8 +250,9 @@ the region's base address (for example, offset ``0`` may be FRAM address
 decides where every record goes.
 
 Each callback receives the ``ctx`` pointer from the configuration and returns
-``LTR_OK`` on success or any negative value on failure, which libtrace reports
-as ``LTR_EIO``.
+``ERRNO_SUCCESS`` on success or a non-zero ``ERRNO_*`` code on failure
+(usually from the driver or device groups). libtrace reports any failure as
+``ERRNO_DRIVER_FAILED``.
 
 .. code-block:: c
 
@@ -229,8 +318,6 @@ Configuration and state
           uint16_t write_unit;
 
           /* Port hooks */
-          void            (*lock)(void *ctx);     /* optional */
-          void            (*unlock)(void *ctx);   /* optional */
           ltr_timestamp_t (*timestamp)(void *ctx);
 
           /* Tables */
@@ -250,12 +337,7 @@ Configuration and state
    size of the event memory in bytes; ``block_size`` must divide it, with at
    least 2 blocks; ``write_unit`` is the smallest programmable unit.
 
-   **Port hooks:** ``lock`` and ``unlock`` enter and leave a critical section
-   that protects the debounce state and the RAM queue. They are called from
-   :c:func:`ltr_capture`, so they must work in interrupt context (e.g. by
-   masking interrupts). Both may be ``NULL`` on single-threaded systems
-   without interrupts calling libtrace, but not just one of them.
-   ``timestamp`` returns the current time in the application's unit (ticks,
+   **Port hooks:** ``timestamp`` returns the current time in the application's unit (ticks,
    seconds, mission elapsed time).
 
    **Tables:** ``dtcs`` holds ``dtc_count`` entries (at most
@@ -336,13 +418,12 @@ Functions
      :c:type:`ltr_stats_t` counters.
 
    :returns:
-      - ``LTR_OK``: ready, including after formatting.
-      - ``LTR_EINVAL``: invalid configuration, such as ``block_size`` not
+      - ``ERRNO_SUCCESS``: ready, including after formatting.
+      - ``ERRNO_MISC_INVALID_ARG``: invalid configuration, such as ``block_size`` not
         dividing ``mem_size``, fewer than 2 blocks, ``dtc_count`` above
         ``LTR_MAX_DTCS``, a freeze frame above ``LTR_FREEZE_FRAME_MAX``, a
-        missing ``read``, ``write`` or ``timestamp``, or only one of
-        ``lock``/``unlock`` set.
-      - ``LTR_EIO``: a storage callback failed during the scan.
+        missing ``read``, ``write`` or ``timestamp``.
+      - ``ERRNO_DRIVER_FAILED``: a storage callback failed during the scan.
 
 .. c:function:: ltr_err_t ltr_capture(ltr_t *lt, uint16_t dtc_id, ltr_result_t result)
 
@@ -351,7 +432,8 @@ Functions
 
    - Updates the DTC's :term:`debounce` state.
    - When the DTC first becomes confirmed, copies the :term:`freeze frame`
-     (under the lock, so multi-byte variables are not read mid-change) and
+     inside the :ref:`platform lock <platform-lock>` (interrupts masked), so
+     multi-byte variables are not read mid-change, and
      places a DTC record in the RAM queue.
    - **Spam protection:** while the DTC stays confirmed, further failures only
      increase the occurrence counter in RAM. A new record is queued only on the
@@ -360,11 +442,11 @@ Functions
      :c:type:`ltr_stats_t`. It never waits.
 
    :returns:
-      - ``LTR_OK``: the result was recorded (whether or not a record was
+      - ``ERRNO_SUCCESS``: the result was recorded (whether or not a record was
         queued).
-      - ``LTR_EINVAL``: ``dtc_id`` is not in the DTC table, or ``result`` is
+      - ``ERRNO_MISC_INVALID_ARG``: ``dtc_id`` is not in the DTC table, or ``result`` is
         not an :c:type:`ltr_result_t` value.
-      - ``LTR_EFULL``: a record had to be queued but the queue was full; it
+      - *(no code yet)*: a record had to be queued but the queue was full; it
         was dropped.
 
    In an ISR, where nothing can be done about an error, ignore it
@@ -386,10 +468,10 @@ Functions
      how many; see :ref:`storage-housekeeping`.
 
    :returns:
-      - ``LTR_OK``: the queue is empty.
-      - ``LTR_EIO``: a write or erase failed. The record being written stays
+      - ``ERRNO_SUCCESS``: the queue is empty.
+      - ``ERRNO_DRIVER_FAILED``: a write or erase failed. The record being written stays
         at the head of the queue and is retried on the next call.
-      - ``LTR_EFULL``: the event memory is full under ``LTR_KEEP_FIRST``;
+      - *(no code yet)*: the event memory is full under ``LTR_KEEP_FIRST``;
         queued records were dropped.
 
 .. c:function:: ltr_err_t ltr_dump(ltr_t *lt, int (*cb)(void *ctx, const ltr_record_t *rec), void *ctx)
@@ -404,18 +486,18 @@ Functions
      include records still in the queue.
 
    :returns:
-      - ``LTR_OK``: every record was passed to ``cb``, or none is stored.
-      - ``LTR_EIO``: a read failed.
+      - ``ERRNO_SUCCESS``: every record was passed to ``cb``, or none is stored.
+      - ``ERRNO_DRIVER_FAILED``: a read failed.
 
    .. todo::
 
       **FIXME (early stop):** what ``ltr_dump`` returns when ``cb`` stops it:
 
-      - a dedicated ``LTR_ESTOPPED``, so the caller can tell a complete dump
+      - a dedicated code (e.g. ``ERRNO_MISC_STOPPED``), so the caller can tell a complete dump
         from a partial one;
       - the callback's own value, passed through, so the application keeps
         its reason codes (but they mix with :c:type:`ltr_err_t`);
-      - ``LTR_OK``, leaving the application to track it in the callback.
+      - ``ERRNO_SUCCESS``, leaving the application to track it in the callback.
 
       The type of ``cb``'s return value (``int`` or :c:type:`ltr_err_t`)
       follows from this choice.
@@ -426,9 +508,9 @@ Functions
    was restored at init.
 
    :returns:
-      - ``LTR_OK``: ``*out`` holds the record.
-      - ``LTR_ENODATA``: nothing is stored; ``*out`` is unchanged.
-      - ``LTR_EIO``: the read failed.
+      - ``ERRNO_SUCCESS``: ``*out`` holds the record.
+      - *(no code yet)*: nothing is stored; ``*out`` is unchanged.
+      - ``ERRNO_DRIVER_FAILED``: the read failed.
 
 .. c:function:: ltr_err_t ltr_clear(ltr_t *lt)
 
@@ -437,8 +519,8 @@ Functions
    been received and confirmed on the ground.
 
    :returns:
-      - ``LTR_OK``: the event memory is empty.
-      - ``LTR_EIO``: an erase or write failed; some records may remain.
+      - ``ERRNO_SUCCESS``: the event memory is empty.
+      - ``ERRNO_DRIVER_FAILED``: an erase or write failed; some records may remain.
 
 .. c:function:: ltr_err_t ltr_dtc_status(const ltr_t *lt, uint16_t dtc_id, ltr_dtc_status_t *out)
 
@@ -446,8 +528,8 @@ Functions
    the event memory.
 
    :returns:
-      - ``LTR_OK``: ``*out`` holds the status.
-      - ``LTR_EINVAL``: ``dtc_id`` is not in the DTC table.
+      - ``ERRNO_SUCCESS``: ``*out`` holds the status.
+      - ``ERRNO_MISC_INVALID_ARG``: ``dtc_id`` is not in the DTC table.
 
 .. c:function:: ltr_err_t ltr_stats(const ltr_t *lt, ltr_stats_t *out)
 
@@ -455,4 +537,4 @@ Functions
    event memory.
 
    :returns:
-      - ``LTR_OK``: ``*out`` holds the counters.
+      - ``ERRNO_SUCCESS``: ``*out`` holds the counters.

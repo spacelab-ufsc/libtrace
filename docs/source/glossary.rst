@@ -35,6 +35,10 @@ Glossary (draft)
    DTC record
       A fixed-size entry in the :term:`event memory`. See :doc:`packet`.
 
+   Critical section
+      Code that runs with interrupts masked so it cannot be preempted. libtrace
+      uses one in :c:func:`ltr_capture`; see :ref:`platform-lock`.
+
    Block
       The unit in which the :term:`event memory` is reclaimed when it is
       full. See :ref:`storage-blocks`.
