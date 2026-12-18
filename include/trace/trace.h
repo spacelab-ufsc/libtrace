@@ -105,17 +105,6 @@ int LTr_configure_media(LTr_mem_address_t address, uint32_t size,
                         LTr_erase_handler_t erase_handler);
 
 /**
- * \brief Configures the media to write the dtcs to.
- *
- * \param[in] dtc_frame is the dtc id to store.
- *
- * \param[in] status is the sucess status of a dtc event.
- *
- * \returns the status/error code.
- */
-int LTr_capture(const LTr_dtc_id_t id, const LTr_dtc_ev_status_e status);
-
-/**
  * \brief Registers a dtc event.
  *
  * \param[in] dtc_frame is the dtc id to store.
