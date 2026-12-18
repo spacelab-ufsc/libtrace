@@ -1,10 +1,12 @@
 #include "circular_buffer.h"
 #include "internal.h"
+#include "media.h"
 #include "platform/lock.h"
 #include "stdio.h"
 #include "trace/trace.h"
 
 static circular_buffer_t dtc_buffers[MAX_DTC_IDS] = {0};
+static LTr_media_t media;
 static LTr_config_t *lib_config;
 
 int LTr_init(LTr_config_t *config) {
@@ -34,6 +36,24 @@ int LTr_register_dtc_impl(uint8_t *data_frame, const uint32_t length,
   dtc_buffers[id].size_of_data = length;
 
   return lib_config->number_dtcs++;
+}
+
+int LTr_configure_media(LTr_mem_address_t address, uint32_t size,
+                        uint32_t number_of_sectors,
+                        LTr_write_handler_t write_handler,
+                        LTr_read_handler_t read_handler,
+                        LTr_erase_handler_t erase_handler) {
+  if (address == NULL) {
+    return -1;
+  }
+
+  media.address = address;
+  media.size = size;
+  media.write_handler = write_handler;
+  media.read_handler = read_handler;
+  media.erase_handler = erase_handler;
+
+  return 0;
 }
 
 int LTr_capture(const LTr_dtc_id_t id, const LTr_dtc_ev_status_e status) {

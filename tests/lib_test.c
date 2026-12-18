@@ -16,13 +16,9 @@ static int _write_handler(uint8_t *data, int size) { return 0; }
 
 static int _read_handler(uint8_t *data, int size) { return 0; }
 
-static int _erase_handler(void) { return 0; }
+static int _erase_handler(uint32_t sector) { return 0; }
 
-LTr_config_t config = {
-    .write_handler = _write_handler,
-    .read_handler = _read_handler,
-    .erase_handler = _erase_handler,
-};
+LTr_config_t config = {0};
 
 test_dtc_frame_t dtc_frames[2] = {
     {
@@ -37,7 +33,18 @@ test_dtc_frame_t dtc_frames[2] = {
     },
 };
 
-static int lib_setup(void **state) { return LTr_init(&config); }
+static int lib_setup(void **state) {
+  if (LTr_init(&config) != 0) {
+    return -1;
+  }
+
+  if (LTr_configure_media(0x00, 1024, 10, _write_handler, _read_handler,
+                          _erase_handler) != 0) {
+    return -1;
+  }
+
+  return 0;
+}
 
 static void store_dtcs_test(void **state) {
   (void)state;
