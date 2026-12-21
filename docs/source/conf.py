@@ -11,6 +11,46 @@ copyright = "2026, Libtrace Contributors"
 author = "SpaceLab"
 title = "Libtrace"
 
+# -- Version -----------------------------------------------------------------
+# The release number lives in the repository-root VERSION file, which CMake
+# reads too. Builds of the release branch show it ("v0.1.0"); builds of any
+# other branch (dev, feature branches) show "dev". DOCS_VERSION overrides both.
+
+import os
+import pathlib
+import subprocess
+
+_ROOT = pathlib.Path(__file__).resolve().parents[2]
+_RELEASE_BRANCHES = {"main", "master"}
+
+
+def _current_branch():
+    # Set by the deploy workflow, which builds several branches in one run.
+    if os.environ.get("DOCS_BRANCH"):
+        return os.environ["DOCS_BRANCH"]
+    # GitHub Actions: the branch that triggered the run.
+    if os.environ.get("GITHUB_REF_TYPE") == "branch":
+        return os.environ.get("GITHUB_REF_NAME", "")
+    try:
+        return subprocess.run(
+            ["git", "rev-parse", "--abbrev-ref", "HEAD"],
+            cwd=_ROOT, capture_output=True, text=True, check=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return ""
+
+
+def _docs_version():
+    override = os.environ.get("DOCS_VERSION")
+    if override:
+        return override
+    if _current_branch() in _RELEASE_BRANCHES:
+        return "v" + (_ROOT / "VERSION").read_text().strip()
+    return "dev"
+
+
+release = version = _docs_version()
+
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 
@@ -85,3 +125,5 @@ html_logo = "_static/spacelab-logo-full-color-rgb-1000px@72ppi.png"
 html_theme_options = {
     "logo_only": True,
 }
+# Styles the version label that _templates/layout.html puts under the logo.
+html_css_files = ["custom.css"]

@@ -61,3 +61,6 @@ Testing/
 
 # Python virtual environments
 .venv/
+
+# oh-my-claudecode state
+.omc/
