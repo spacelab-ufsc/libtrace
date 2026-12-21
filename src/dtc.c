@@ -8,12 +8,12 @@ int LTr_register_dtc_raw(uint8_t *data_frame, const uint32_t length,
 
   uint8_t id = lib_config->number_dtcs;
 
-  dtc_data_frames[id].data_frame = data_frame;
-  dtc_data_frames[id].length = length;
-  dtc_data_frames[id].debounce_max_count = debounce_max_count;
-  dtc_data_frames[id].debounce_count = 0;
+  ram_frame.dtc_data_frames[id].data_frame = data_frame;
+  ram_frame.dtc_data_frames[id].length = length;
+  ram_frame.dtc_data_frames[id].debounce_max_count = debounce_max_count;
+  ram_frame.dtc_data_frames[id].debounce_count = 0;
 
-  dtc_buffers[id].size_of_data = length;
+  ram_frame.dtc_buffers[id].size_of_data = length;
 
   return lib_config->number_dtcs++;
 }
