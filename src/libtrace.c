@@ -1,41 +1,23 @@
 #include "circular_buffer.h"
-#include "internal.h"
-#include "media.h"
+#include "dtc.h"
 #include "platform/lock.h"
-#include "stdio.h"
-#include "trace/trace.h"
+#include "trace_internal.h"
 
-static circular_buffer_t dtc_buffers[MAX_DTC_IDS] = {0};
-static LTr_media_t media;
-static LTr_config_t *lib_config;
+#include <stdio.h>
+#include <string.h>
+
+LTr_ram_frame_t ram_frame;
+LTr_config_t *lib_config;
 
 int LTr_init(LTr_config_t *config) {
   for (int i = 0; i < MAX_DTC_PER_ID; i++) {
-    circ_buffer_init(&(dtc_buffers[i]), 1);
+    circ_buffer_init(&(ram_frame.dtc_buffers[i]), 1);
   }
 
   lib_config = config;
   lib_config->number_dtcs = 0;
 
   return 0;
-}
-
-int LTr_register_dtc_impl(uint8_t *data_frame, const uint32_t length,
-                          const uint32_t debounce_max_count) {
-  if (lib_config->number_dtcs >= MAX_DTC_IDS) {
-    return -1;
-  }
-
-  uint8_t id = lib_config->number_dtcs;
-
-  lib_config->dtc_data_frames[id].data_frame = data_frame;
-  lib_config->dtc_data_frames[id].length = length;
-  lib_config->dtc_data_frames[id].debounce_max_count = debounce_max_count;
-  lib_config->dtc_data_frames[id].debounce_count = 0;
-
-  dtc_buffers[id].size_of_data = length;
-
-  return lib_config->number_dtcs++;
 }
 
 int LTr_configure_media(LTr_mem_address_t address, uint32_t size,
@@ -47,11 +29,11 @@ int LTr_configure_media(LTr_mem_address_t address, uint32_t size,
     return -1;
   }
 
-  media.address = address;
-  media.size = size;
-  media.write_handler = write_handler;
-  media.read_handler = read_handler;
-  media.erase_handler = erase_handler;
+  ram_frame.media.address = address;
+  ram_frame.media.size = size;
+  ram_frame.media.write_handler = write_handler;
+  ram_frame.media.read_handler = read_handler;
+  ram_frame.media.erase_handler = erase_handler;
 
   return 0;
 }
@@ -61,7 +43,7 @@ int LTr_capture(const LTr_dtc_id_t id, const LTr_dtc_ev_status_e status) {
     return -1;
   }
 
-  LTr_dtc_frame_t *frame = &(lib_config->dtc_data_frames[id]);
+  LTr_dtc_frame_t *frame = &(ram_frame.dtc_data_frames[id]);
 
   /*apply debouncing to dtc event*/
   if (status == LTR_CAPTURE_PASSED) {
@@ -80,10 +62,23 @@ int LTr_capture(const LTr_dtc_id_t id, const LTr_dtc_ev_status_e status) {
 
   frame->debounce_count = 0;
 
-  uint8_t *data = frame->data_frame;
+  /*populate dtc header*/
+  frame->header.id = id;
+  frame->header.timestamp = 0; // TODO: populate this field
+  frame->header.seq = 0;       // TODO: populate this field
+
+  /*concatenate header data with data frame and push to buffer*/
+  uint8_t *header_data = (uint8_t *)&frame->header;
+  uint8_t *data_frame = frame->data_frame;
   uint32_t length = frame->length;
 
-  circ_buffer_push(&(dtc_buffers[id]), data, length);
+  uint32_t size_to_store = sizeof(LTr_dtc_header_t) + length;
+
+  uint8_t data_to_store[size_to_store];
+  memcpy(data_to_store, header_data, sizeof(LTr_dtc_header_t));
+  memcpy(data_to_store + sizeof(LTr_dtc_header_t), data_frame, length);
+
+  circ_buffer_push(&(ram_frame.dtc_buffers[id]), data_to_store, size_to_store);
 
   LTr_unlock();
   return 0;
@@ -95,20 +90,21 @@ void LTr_print_dtc_buffer(void) {
   puts("-------------------------------");
 
   for (uint32_t i = 0; i < MAX_DTC_IDS; i++) {
-    if (dtc_buffers[i].size_of_data == 0)
+    if (ram_frame.dtc_buffers[i].size_of_data == 0)
       continue;
 
-    uint32_t dtcs_to_read =
-        (dtc_buffers[i].length / dtc_buffers[i].size_of_data);
+    uint32_t dtcs_to_read = (ram_frame.dtc_buffers[i].length /
+                             ram_frame.dtc_buffers[i].size_of_data);
 
-    printf("ID -> %d\nLENGTH -> %u\n", i, dtc_buffers[i].length);
+    printf("ID -> %d\nLENGTH -> %u\n", i, ram_frame.dtc_buffers[i].length);
 
     for (uint32_t j = 0; j < dtcs_to_read; j++) {
       printf("[%u]: ", j);
 
-      for (uint32_t k = 0; k < dtc_buffers[i].size_of_data; k++) {
+      for (uint32_t k = 0; k < ram_frame.dtc_buffers[i].size_of_data; k++) {
         printf("%02X ",
-               dtc_buffers[i].buffer[(j * dtc_buffers[i].size_of_data) + k]);
+               ram_frame.dtc_buffers[i]
+                   .buffer[(j * ram_frame.dtc_buffers[i].size_of_data) + k]);
       }
 
       puts("");

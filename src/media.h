@@ -1,8 +1,8 @@
 #ifndef media_H_
 #define media_H_
 
-#include "internal.h"
 #include <stdint.h>
+#include <trace/trace.h>
 
 typedef struct LTr_media_t {
   LTr_mem_address_t address;
