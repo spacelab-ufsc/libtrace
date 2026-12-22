@@ -12,13 +12,13 @@ typedef struct {
   const char *test_string;
 } test_dtc_frame_t;
 
-static int _write_handler(uint8_t *data, int size) { return 0; }
+static int _write_handler(uint8_t *data, uint8_t size) { return 0; }
 
-static int _read_handler(uint8_t *data, int size) { return 0; }
+static int _read_handler(uint8_t *data, uint8_t size) { return 0; }
 
 static int _erase_handler(uint32_t sector) { return 0; }
 
-LTr_config_t config = {
+ltr_config_t config = {
     .write_handler = _write_handler,
     .read_handler = _read_handler,
     .erase_handler = _erase_handler,
@@ -37,20 +37,20 @@ test_dtc_frame_t dtc_frames[2] = {
     },
 };
 
-static int lib_setup(void **state) { return LTr_init(&config); }
+static int lib_setup(void **state) { return ltr_init(&config); }
 
 static void store_dtcs_test(void **state) {
   (void)state;
 
-  int id1 = LTr_register_dtc(&dtc_frames[0], test_dtc_frame_t, 1);
-  int id2 = LTr_register_dtc(&dtc_frames[1], test_dtc_frame_t, 0);
+  int id1 = ltr_register_dtc(&dtc_frames[0], test_dtc_frame_t, 1);
+  int id2 = ltr_register_dtc(&dtc_frames[1], test_dtc_frame_t, 0);
 
-  (void)LTr_capture(id1, LTR_CAPTURE_FAILED);
-  (void)LTr_capture(id1, LTR_CAPTURE_PASSED);
-  (void)LTr_capture(id1, LTR_CAPTURE_FAILED);
-  (void)LTr_capture(id1, LTR_CAPTURE_FAILED);
-  (void)LTr_capture(id2, LTR_CAPTURE_FAILED);
-  LTr_print_dtc_buffer();
+  (void)ltr_capture(id1, LTR_CAPTURE_FAILED);
+  (void)ltr_capture(id1, LTR_CAPTURE_PASSED);
+  (void)ltr_capture(id1, LTR_CAPTURE_FAILED);
+  (void)ltr_capture(id1, LTR_CAPTURE_FAILED);
+  (void)ltr_capture(id2, LTR_CAPTURE_FAILED);
+  ltr_print_dtc_buffer();
 }
 
 int main(void) {
