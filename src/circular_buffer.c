@@ -2,7 +2,7 @@
 #include "stdio.h"
 
 void circ_buffer_init(circular_buffer_t *buffer, uint32_t size_of_data) {
-  buffer->size = MAX_BUFFER_SIZE_BYTE / size_of_data;
+  buffer->size = LTR_DTC_BUFFER_DEPTH_BYTES / size_of_data;
   buffer->size_of_data = size_of_data;
   buffer->read_ptr = 0;
   buffer->write_ptr = 0;

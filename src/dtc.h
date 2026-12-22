@@ -2,14 +2,12 @@
 #define dtc_H_
 
 #include <stdint.h>
-
-#define MAX_DTC_IDS (15)
-#define MAX_DTC_PER_ID (10)
+#include <trace/ltr_config.h>
 
 /**
  * \brief type representing time elapsed in milliseconds;
  */
-typedef uint64_t LTr_timestamp_t;
+typedef LTR_TIMESTAMP_T LTr_timestamp_t;
 
 typedef struct {
   uint32_t seq;

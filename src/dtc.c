@@ -2,7 +2,7 @@
 
 int LTr_register_dtc_raw(uint8_t *data_frame, const uint32_t length,
                          const uint32_t debounce_max_count) {
-  if (lib_config->number_dtcs >= MAX_DTC_IDS) {
+  if (lib_config->number_dtcs >= LTR_MAX_DTCS) {
     return -1;
   }
 

@@ -1,6 +1,7 @@
 #include "circular_buffer.h"
 #include "dtc.h"
 #include "platform/lock.h"
+#include "trace/ltr_config.h"
 #include "trace_internal.h"
 
 #include <stdio.h>
@@ -10,7 +11,7 @@ LTr_ram_frame_t ram_frame;
 LTr_config_t *lib_config;
 
 int LTr_init(LTr_config_t *config) {
-  for (int i = 0; i < MAX_DTC_PER_ID; i++) {
+  for (int i = 0; i < LTR_MAX_DTC_PER_ID; i++) {
     circ_buffer_init(&(ram_frame.dtc_buffers[i]), 1);
   }
 
@@ -31,6 +32,7 @@ int LTr_configure_media(LTr_mem_address_t address, uint32_t size,
 
   ram_frame.media.address = address;
   ram_frame.media.size = size;
+  ram_frame.media.number_of_sectors = number_of_sectors;
   ram_frame.media.write_handler = write_handler;
   ram_frame.media.read_handler = read_handler;
   ram_frame.media.erase_handler = erase_handler;
@@ -44,6 +46,12 @@ int LTr_capture(const LTr_dtc_id_t id, const LTr_dtc_ev_status_e status) {
   }
 
   LTr_dtc_frame_t *frame = &(ram_frame.dtc_data_frames[id]);
+
+  /* return error if freeze frame length exceeds the maximum allowed length in
+   * bytes*/
+  if (frame->length > LTR_FREEZE_FRAME_MAX) {
+    return -1;
+  }
 
   /*apply debouncing to dtc event*/
   if (status == LTR_CAPTURE_PASSED) {
@@ -89,7 +97,7 @@ void LTr_print_dtc_buffer(void) {
   puts("dtc buffer output");
   puts("-------------------------------");
 
-  for (uint32_t i = 0; i < MAX_DTC_IDS; i++) {
+  for (uint32_t i = 0; i < LTR_MAX_DTCS; i++) {
     if (ram_frame.dtc_buffers[i].size_of_data == 0)
       continue;
 

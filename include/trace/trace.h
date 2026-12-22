@@ -5,29 +5,6 @@
 #include <stdint.h>
 
 /**
- * \brief register
- */
-#define LTr_register_dtc(pointer, type, debounce_max_count)                    \
-  LTr_register_dtc_impl((uint8_t *)pointer, sizeof(type), debounce_max_count)
-
-/**
- * \brief Pointer types to reference read/write handlers.
- */
-typedef int (*LTr_write_handler_t)(uint8_t *data, int size);
-typedef int (*LTr_read_handler_t)(uint8_t *data, int size);
-typedef int (*LTr_erase_handler_t)(uint32_t sector);
-
-/**
- * \brief Forward-declared media struct;
- */
-typedef struct LTr_media_t LTr_media_t;
-
-/**
- * brief Memory address type
- */
-typedef uint8_t *LTr_mem_address_t;
-
-/**
  * \brief register dtc macro
  */
 #define LTr_register_dtc(pointer, type, debounce_max_count)                    \

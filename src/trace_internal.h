@@ -21,8 +21,8 @@ typedef struct {
 typedef struct {
   LTr_status_frame_t status;
   LTr_media_t media;
-  LTr_dtc_frame_t dtc_data_frames[MAX_DTC_IDS];
-  circular_buffer_t dtc_buffers[MAX_DTC_IDS];
+  LTr_dtc_frame_t dtc_data_frames[LTR_MAX_DTCS];
+  circular_buffer_t dtc_buffers[LTR_MAX_DTCS];
 } LTr_ram_frame_t;
 
 /* exposing variables declared in libtrace.c to internal implementations*/

@@ -3,14 +3,6 @@
 
 #include <stdint.h>
 
-#define MAX_DTC_IDS (15)
-#define MAX_DTC_PER_ID (10)
-
-/**
- * \brief type representing time elapsed in milliseconds;
- */
-typedef uint64_t LTr_timestamp_t;
-
 /**
  * \brief Dtc id pointer type
  */

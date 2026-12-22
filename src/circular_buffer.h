@@ -1,17 +1,16 @@
 #ifndef circular_buffer_H_
 #define circular_buffer_H_
 
-#define MAX_BUFFER_SIZE_BYTE (1024)
-
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <trace/ltr_config.h>
 
 /*
  *\brief Structure representing the circular buffer.
  */
 typedef struct circular_buffer_t {
-  uint8_t buffer[MAX_BUFFER_SIZE_BYTE];
+  uint8_t buffer[LTR_DTC_BUFFER_DEPTH_BYTES];
   uint32_t length;
   uint32_t size;
   uint32_t size_of_data;
