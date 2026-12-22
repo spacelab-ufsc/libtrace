@@ -1,0 +1,24 @@
+{#
+  sphinx_rtd_theme 3.x only shows the version outside Read the Docs through
+  its RTD-hosted selector, so this override re-adds a plain version label
+  between the logo and the search box. The rest mirrors the theme's own
+  sidebartitle block.
+#}
+{% extends "!layout.html" %}
+
+{%- block sidebartitle %}
+  {%- set _logo_url = logo_url|default(pathto('_static/' + (logo or ""), 1)) %}
+  {%- set _root_doc = root_doc|default(master_doc) %}
+  <a href="{{ pathto(_root_doc) }}"{% if not theme_logo_only %} class="icon icon-home"{% endif %}>
+    {% if not theme_logo_only %}{{ project }}{% endif %}
+    {%- if logo or logo_url %}
+      <img src="{{ _logo_url }}" class="logo" alt="{{ _('Logo') }}"/>
+    {%- endif %}
+  </a>
+
+  {%- if version %}
+    <div class="version">{{ version }}</div>
+  {%- endif %}
+
+  {%- include "searchbox.html" %}
+{%- endblock %}

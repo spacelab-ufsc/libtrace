@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.10)
 
-project(libtrace VERSION 	 0.0.1
+# Single source of truth for the release version, shared with the docs.
+file(STRINGS ${CMAKE_CURRENT_SOURCE_DIR}/VERSION LIBTRACE_VERSION LIMIT_COUNT 1)
+
+project(libtrace VERSION 	 ${LIBTRACE_VERSION}
 				 DESCRIPTION "A memory-efficient tiny library for event registering"
 				 LANGUAGES	 C)
 
