@@ -1,0 +1,274 @@
+
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open questions &mdash; libtrace dev documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=e27936c3" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=3ce10a4d"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="References" href="references.html" />
+    <link rel="prev" title="Glossary (draft)" href="glossary.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="index.html">
+    
+      <img src="_static/spacelab-logo-full-color-rgb-1000px@72ppi.png" class="logo" alt="Logo"/>
+  </a>
+    <div class="version">dev</div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started (draft)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration (draft)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="packet.html">Packet Structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="storage.html">Storage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference (draft)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary (draft)</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Open questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">libtrace</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Open questions</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/open_questions.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="open-questions">
+<h1>Open questions<a class="headerlink" href="#open-questions" title="Link to this heading"></a></h1>
+<p>Design points not decided yet. Each one is described where it applies.</p>
+<div class="admonition-todo admonition">
+<p class="admonition-title">Todo</p>
+<p><strong>FIXME (API naming):</strong> the implementation uses <code class="docutils literal notranslate"><span class="pre">LTr_</span></code> for functions
+and types (<code class="docutils literal notranslate"><span class="pre">LTr_init</span></code>, <code class="docutils literal notranslate"><span class="pre">LTr_capture</span></code>, <code class="docutils literal notranslate"><span class="pre">LTr_config_t</span></code>),
+<code class="docutils literal notranslate"><span class="pre">LTR_CAPTURE_PASSED</span></code>/<code class="docutils literal notranslate"><span class="pre">LTR_CAPTURE_FAILED</span></code> for results, and
+<code class="docutils literal notranslate"><span class="pre">ERRNO_</span></code> for error codes, while this page uses <code class="docutils literal notranslate"><span class="pre">ltr_</span></code>/<code class="docutils literal notranslate"><span class="pre">LTR_</span></code>. Pick
+one convention and align code and docs.</p>
+</div>
+<p class="todo-source">(The <a class="reference internal" href="api.html#id1"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 13.)</p>
+<div class="admonition-todo admonition">
+<p class="admonition-title">Todo</p>
+<p><strong>FIXME (error codes not wired in):</strong> the implemented functions
+(<code class="docutils literal notranslate"><span class="pre">LTr_init</span></code>, <code class="docutils literal notranslate"><span class="pre">LTr_register_dtc_impl</span></code>, <code class="docutils literal notranslate"><span class="pre">LTr_capture</span></code>,
+<code class="docutils literal notranslate"><span class="pre">circ_buffer_push</span></code>/<code class="docutils literal notranslate"><span class="pre">pop</span></code>) still return <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">-1</span></code> and do not use
+<code class="docutils literal notranslate"><span class="pre">errno.h</span></code>. Decide which code each failure returns and replace the
+<code class="docutils literal notranslate"><span class="pre">-1</span></code> returns.</p>
+</div>
+<p class="todo-source">(The <a class="reference internal" href="api.html#id2"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 116.)</p>
+<div class="admonition-todo admonition">
+<p class="admonition-title">Todo</p>
+<p><strong>FIXME (missing codes):</strong> the earlier design had two conditions with no
+<code class="docutils literal notranslate"><span class="pre">ERRNO_*</span></code> equivalent yet:</p>
+<ul class="simple">
+<li><p><em>nothing is stored</em> (<a class="reference internal" href="#c.ltr_last" title="ltr_last"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_last()</span></code></a> on an empty memory);</p></li>
+<li><p><em>a record was dropped</em> because the RAM queue or the event memory was
+full (<a class="reference internal" href="#c.ltr_capture" title="ltr_capture"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_capture()</span></code></a>, <a class="reference internal" href="#c.ltr_process" title="ltr_process"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_process()</span></code></a>).</p></li>
+</ul>
+<p>Options: add <code class="docutils literal notranslate"><span class="pre">ERRNO_MISC_NO_DATA</span></code> and <code class="docutils literal notranslate"><span class="pre">ERRNO_MISC_FULL</span></code>, or reuse
+<code class="docutils literal notranslate"><span class="pre">ERRNO_MISC_FAILED_ALLOC</span></code> for the full case. Their uses on this page are
+marked <em>(no code yet)</em>.</p>
+</div>
+<p class="todo-source">(The <a class="reference internal" href="api.html#id3"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 124.)</p>
+<div class="admonition-todo admonition">
+<p class="admonition-title">Todo</p>
+<p><strong>FIXME (error type and header name):</strong></p>
+<ul class="simple">
+<li><p>The macros are unsigned (<code class="docutils literal notranslate"><span class="pre">0x13U</span></code>) but functions return <code class="docutils literal notranslate"><span class="pre">int</span></code> and
+<a class="reference internal" href="#c.errno_to_string" title="errno_to_string"><code class="xref c c-func docutils literal notranslate"><span class="pre">errno_to_string()</span></code></a> takes <code class="docutils literal notranslate"><span class="pre">long</span></code>: mixing essential types breaks
+MISRA C:2012 Rule 10.3. Options: a <code class="docutils literal notranslate"><span class="pre">typedef</span> <span class="pre">uint8_t</span> <span class="pre">ltr_err_t;</span></code>
+used everywhere, or an <code class="docutils literal notranslate"><span class="pre">enum</span></code>. The previous draft used
+<code class="docutils literal notranslate"><span class="pre">typedef</span> <span class="pre">int16_t</span> <span class="pre">ltr_err_t</span></code> with negative codes so callers could test
+<code class="docutils literal notranslate"><span class="pre">err</span> <span class="pre">&lt;</span> <span class="pre">0</span></code>; with positive codes the test is <code class="docutils literal notranslate"><span class="pre">err</span> <span class="pre">!=</span> <span class="pre">ERRNO_SUCCESS</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">include/errno.h</span></code> is on the public include path, so it shadows the C
+library’s <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code> in every file that links <code class="docutils literal notranslate"><span class="pre">libtrace::trace</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">ERRNO_</span></code> prefix may also clash with application code. Consider
+<code class="docutils literal notranslate"><span class="pre">include/trace/errno.h</span></code> (included as <code class="docutils literal notranslate"><span class="pre">&lt;trace/errno.h&gt;</span></code>) and an
+<code class="docutils literal notranslate"><span class="pre">LTR_</span></code> prefix.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_STRUNGIFY</span></code> (sic) is defined but unused.</p></li>
+</ul>
+</div>
+<p class="todo-source">(The <a class="reference internal" href="api.html#id4"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 137.)</p>
+<div class="admonition-todo admonition">
+<p class="admonition-title">Todo</p>
+<p><strong>FIXME (threshold):</strong> one <code class="docutils literal notranslate"><span class="pre">uint32_t</span></code> whose meaning depends on
+<code class="docutils literal notranslate"><span class="pre">debounce</span></code> (smallest entry), or separate fields
+(<code class="docutils literal notranslate"><span class="pre">uint16_t</span> <span class="pre">count_threshold;</span> <span class="pre">ltr_timestamp_t</span> <span class="pre">time_threshold;</span></code>),
+which explain themselves but waste one field per entry. With a
+configurable <a class="reference internal" href="#c.ltr_timestamp_t" title="ltr_timestamp_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_timestamp_t</span></code></a>, a 64-bit timestamp would not
+fit in a <code class="docutils literal notranslate"><span class="pre">uint32_t</span></code> threshold.</p>
+</div>
+<p class="todo-source">(The <a class="reference internal" href="api.html#id5"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 219.)</p>
+<div class="admonition-todo admonition">
+<p class="admonition-title">Todo</p>
+<p><strong>FIXME (offset and length types):</strong> <code class="docutils literal notranslate"><span class="pre">uint32_t</span> <span class="pre">off</span></code> addresses up to
+4 GiB on every target. On a 16-bit MSP430, <code class="docutils literal notranslate"><span class="pre">size_t</span></code> is 16 bits, so a
+<code class="docutils literal notranslate"><span class="pre">size_t</span></code> offset could not address past 64 KiB. <code class="docutils literal notranslate"><span class="pre">len</span></code> is at most one
+record, so <code class="docutils literal notranslate"><span class="pre">size_t</span></code> (or <code class="docutils literal notranslate"><span class="pre">uint16_t</span></code>) is enough. Options:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span> <span class="pre">off,</span> <span class="pre">size_t</span> <span class="pre">len</span></code> (current draft): <code class="docutils literal notranslate"><span class="pre">len</span></code> matches
+<code class="docutils literal notranslate"><span class="pre">memcpy</span></code>/<code class="docutils literal notranslate"><span class="pre">sizeof</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span> <span class="pre">off,</span> <span class="pre">uint16_t</span> <span class="pre">len</span></code>: the same as OBDH 2.0’s
+<code class="docutils literal notranslate"><span class="pre">media_read</span></code>/<code class="docutils literal notranslate"><span class="pre">media_write</span></code>, so its callbacks become one-line
+wrappers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span></code> for both: one width everywhere, but casts at call sites.</p></li>
+</ul>
+<p>Offsets are always computed by libtrace from the head it restores at
+<a class="reference internal" href="#c.ltr_init" title="ltr_init"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_init()</span></code></a>, never by the modules or threads that report faults.
+Those only pass a DTC id to <a class="reference internal" href="#c.ltr_capture" title="ltr_capture"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_capture()</span></code></a>.</p>
+</div>
+<p class="todo-source">(The <a class="reference internal" href="api.html#id6"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 279.)</p>
+<div class="admonition-todo admonition">
+<p class="admonition-title">Todo</p>
+<p><strong>FIXME (freeze frame in ltr_record_t):</strong></p>
+<ul class="simple">
+<li><p>Inline <code class="docutils literal notranslate"><span class="pre">uint8_t</span> <span class="pre">freeze[LTR_FREEZE_FRAME_MAX]</span></code>: a self-contained
+copy the application can keep or queue for the radio, at the cost
+of <code class="docutils literal notranslate"><span class="pre">LTR_FREEZE_FRAME_MAX</span></code> bytes of stack per record.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">uint8_t</span> <span class="pre">*freeze;</span> <span class="pre">uint16_t</span> <span class="pre">freeze_len;</span></code> pointing into an
+internal buffer, valid only during the callback: smallest stack use,
+but the application must copy it out, and <a class="reference internal" href="#c.ltr_last" title="ltr_last"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_last()</span></code></a> then
+needs a caller-supplied buffer.</p></li>
+</ul>
+</div>
+<p class="todo-source">(The <a class="reference internal" href="api.html#id7"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 361.)</p>
+<div class="admonition-todo admonition">
+<p class="admonition-title">Todo</p>
+<p><strong>FIXME (early stop):</strong> what <code class="docutils literal notranslate"><span class="pre">ltr_dump</span></code> returns when <code class="docutils literal notranslate"><span class="pre">cb</span></code> stops it:</p>
+<ul class="simple">
+<li><p>a dedicated code (e.g. <code class="docutils literal notranslate"><span class="pre">ERRNO_MISC_STOPPED</span></code>), so the caller can tell a complete dump
+from a partial one;</p></li>
+<li><p>the callback’s own value, passed through, so the application keeps
+its reason codes (but they mix with <a class="reference internal" href="#c.ltr_err_t" title="ltr_err_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_err_t</span></code></a>);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_SUCCESS</span></code>, leaving the application to track it in the callback.</p></li>
+</ul>
+<p>The type of <code class="docutils literal notranslate"><span class="pre">cb</span></code>’s return value (<code class="docutils literal notranslate"><span class="pre">int</span></code> or <a class="reference internal" href="#c.ltr_err_t" title="ltr_err_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_err_t</span></code></a>)
+follows from this choice.</p>
+</div>
+<p class="todo-source">(The <a class="reference internal" href="api.html#id8"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 492.)</p>
+<div class="admonition-todo admonition">
+<p class="admonition-title">Todo</p>
+<p><strong>FIXME (platform lock):</strong> issues found in the current implementation:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">arm_lock.h</span></code>: <code class="docutils literal notranslate"><span class="pre">LTr_unlock</span></code> uses <code class="docutils literal notranslate"><span class="pre">mrs</span> <span class="pre">primask,</span> <span class="pre">%0</span></code>, which reads a
+register; restoring needs <code class="docutils literal notranslate"><span class="pre">msr</span> <span class="pre">primask,</span> <span class="pre">%0</span></code>. As written it does not
+assemble.</p></li>
+<li><p>The functions and the saved-state variables (<code class="docutils literal notranslate"><span class="pre">primask</span></code>,
+<code class="docutils literal notranslate"><span class="pre">mstatus</span></code>) are defined, not declared, in headers and are not
+<code class="docutils literal notranslate"><span class="pre">static</span></code>. Including <code class="docutils literal notranslate"><span class="pre">lock.h</span></code> from a second source file gives
+multiple-definition link errors, and the global names can clash with
+the application (or with CMSIS <code class="docutils literal notranslate"><span class="pre">__get_PRIMASK</span></code> helpers). Make them
+<code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">inline</span></code> and return the saved state from <code class="docutils literal notranslate"><span class="pre">LTr_lock</span></code> (e.g.
+<code class="docutils literal notranslate"><span class="pre">uint32_t</span> <span class="pre">key</span> <span class="pre">=</span> <span class="pre">LTr_lock();</span> <span class="pre">...</span> <span class="pre">LTr_unlock(key);</span></code>), which also makes
+the lock nestable.</p></li>
+<li><p>The unsupported-architecture case falls back silently; the
+<code class="docutils literal notranslate"><span class="pre">#error</span> <span class="pre">&quot;Unsupported</span> <span class="pre">architecture&quot;</span></code> is commented out. Consider
+keeping the no-op only for an explicit host or test build (e.g.
+<code class="docutils literal notranslate"><span class="pre">-DLTR_PLATFORM_HOST</span></code>) and failing otherwise.</p></li>
+<li><p>Applications under an RTOS may prefer the RTOS critical section
+(<code class="docutils literal notranslate"><span class="pre">taskENTER_CRITICAL</span></code>) or a priority threshold (<code class="docutils literal notranslate"><span class="pre">BASEPRI</span></code> on
+Cortex-M3 and up) that keeps high-priority interrupts running. The
+previous design allowed this through optional <code class="docutils literal notranslate"><span class="pre">lock</span></code>/<code class="docutils literal notranslate"><span class="pre">unlock</span></code>
+hooks in <a class="reference internal" href="api.html#c.ltr_config_t" title="ltr_config_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_config_t</span></code></a>. Decide whether to offer an override,
+e.g. a <code class="docutils literal notranslate"><span class="pre">LTR_PLATFORM_LOCK_FILE</span></code> macro.</p></li>
+</ul>
+</div>
+<p class="todo-source">(The <a class="reference internal" href="configuration.html#id2"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/configuration.rst, line 107.)</p>
+<div class="admonition-todo admonition">
+<p class="admonition-title">Todo</p>
+<p><strong>FIXME (memory lane):</strong> the Memory lane is a first sketch. To design:
+how the DTC status, the RAM queue and the event memory relate (one record
+per confirmation, or status updates too), where healing update records and
+housekeeping stats appear in the timeline, and whether <code class="docutils literal notranslate"><span class="pre">ltr_last()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ltr_clear()</span></code> belong in the diagram.</p>
+</div>
+<p class="todo-source">(The <a class="reference internal" href="overview.html#id1"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/overview.rst, line 69.)</p>
+<div class="admonition-todo admonition">
+<p class="admonition-title">Todo</p>
+<p><strong>TODO (housekeeping area):</strong> consider reserving a fixed region of the
+event memory just for housekeeping stats (drop and I/O error counters,
+boot count, last format time), instead of interleaving them with DTC
+records. That keeps them from being reclaimed by
+<code class="docutils literal notranslate"><span class="pre">LTR_OVERWRITE_OLDEST</span></code> and lets the ground read them without a full
+dump.</p>
+</div>
+<p class="todo-source">(The <a class="reference internal" href="storage.html#id1"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/storage.rst, line 92.)</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="glossary.html" class="btn btn-neutral float-left" title="Glossary (draft)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="references.html" class="btn btn-neutral float-right" title="References" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Libtrace Contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

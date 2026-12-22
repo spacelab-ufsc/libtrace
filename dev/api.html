@@ -1,0 +1,794 @@
+
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Reference (draft) &mdash; libtrace dev documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=e27936c3" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=3ce10a4d"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Examples" href="examples.html" />
+    <link rel="prev" title="Storage" href="storage.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="index.html">
+    
+      <img src="_static/spacelab-logo-full-color-rgb-1000px@72ppi.png" class="logo" alt="Logo"/>
+  </a>
+    <div class="version">dev</div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started (draft)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration (draft)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="packet.html">Packet Structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="storage.html">Storage</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API Reference (draft)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#errors">Errors</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#c.errno_to_string"><code class="docutils literal notranslate"><span class="pre">errno_to_string()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#c.ltr_err_t"><code class="docutils literal notranslate"><span class="pre">ltr_err_t</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#types">Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#scalars-and-enumerations">Scalars and enumerations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#c.ltr_timestamp_t"><code class="docutils literal notranslate"><span class="pre">ltr_timestamp_t</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.ltr_result_t"><code class="docutils literal notranslate"><span class="pre">ltr_result_t</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.ltr_debounce_t"><code class="docutils literal notranslate"><span class="pre">ltr_debounce_t</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.ltr_full_policy_t"><code class="docutils literal notranslate"><span class="pre">ltr_full_policy_t</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#tables">Tables</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#c.ltr_dtc_desc_t"><code class="docutils literal notranslate"><span class="pre">ltr_dtc_desc_t</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.ltr_freeze_entry_t"><code class="docutils literal notranslate"><span class="pre">ltr_freeze_entry_t</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#storage-callbacks">Storage callbacks</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#c.ltr_read_fn"><code class="docutils literal notranslate"><span class="pre">ltr_read_fn</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.ltr_write_fn"><code class="docutils literal notranslate"><span class="pre">ltr_write_fn</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.ltr_erase_fn"><code class="docutils literal notranslate"><span class="pre">ltr_erase_fn</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-and-state">Configuration and state</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#c.ltr_config_t"><code class="docutils literal notranslate"><span class="pre">ltr_config_t</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.ltr_record_t"><code class="docutils literal notranslate"><span class="pre">ltr_record_t</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.ltr_dtc_status_t"><code class="docutils literal notranslate"><span class="pre">ltr_dtc_status_t</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.ltr_stats_t"><code class="docutils literal notranslate"><span class="pre">ltr_stats_t</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.ltr_t"><code class="docutils literal notranslate"><span class="pre">ltr_t</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#functions">Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#c.ltr_init"><code class="docutils literal notranslate"><span class="pre">ltr_init()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#c.ltr_capture"><code class="docutils literal notranslate"><span class="pre">ltr_capture()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#c.ltr_process"><code class="docutils literal notranslate"><span class="pre">ltr_process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#c.ltr_dump"><code class="docutils literal notranslate"><span class="pre">ltr_dump()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#c.ltr_last"><code class="docutils literal notranslate"><span class="pre">ltr_last()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#c.ltr_clear"><code class="docutils literal notranslate"><span class="pre">ltr_clear()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#c.ltr_dtc_status"><code class="docutils literal notranslate"><span class="pre">ltr_dtc_status()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#c.ltr_stats"><code class="docutils literal notranslate"><span class="pre">ltr_stats()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary (draft)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="open_questions.html">Open questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">libtrace</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">API Reference (draft)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/api.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="api-reference-draft">
+<h1>API Reference (draft)<a class="headerlink" href="#api-reference-draft" title="Link to this heading"></a></h1>
+<p>Functions and types use the <code class="docutils literal notranslate"><span class="pre">ltr_</span></code> prefix; macros and constants use
+<code class="docutils literal notranslate"><span class="pre">LTR_</span></code>. Public types are typedefs ending in <code class="docutils literal notranslate"><span class="pre">_t</span></code>.</p>
+<p>The error codes (<a class="reference internal" href="#errors">Errors</a>) and the critical section
+(<a class="reference internal" href="configuration.html#platform-lock"><span class="std std-ref">Platform lock</span></a>) follow the implementation on the
+<code class="docutils literal notranslate"><span class="pre">10-errno-implementation</span></code> branch. The rest of this page is still the
+target design.</p>
+<div class="admonition-todo admonition" id="id1">
+<p class="admonition-title">Todo</p>
+<p><strong>FIXME (API naming):</strong> the implementation uses <code class="docutils literal notranslate"><span class="pre">LTr_</span></code> for functions
+and types (<code class="docutils literal notranslate"><span class="pre">LTr_init</span></code>, <code class="docutils literal notranslate"><span class="pre">LTr_capture</span></code>, <code class="docutils literal notranslate"><span class="pre">LTr_config_t</span></code>),
+<code class="docutils literal notranslate"><span class="pre">LTR_CAPTURE_PASSED</span></code>/<code class="docutils literal notranslate"><span class="pre">LTR_CAPTURE_FAILED</span></code> for results, and
+<code class="docutils literal notranslate"><span class="pre">ERRNO_</span></code> for error codes, while this page uses <code class="docutils literal notranslate"><span class="pre">ltr_</span></code>/<code class="docutils literal notranslate"><span class="pre">LTR_</span></code>. Pick
+one convention and align code and docs.</p>
+</div>
+<p>See <a class="reference internal" href="overview.html"><span class="doc">Overview</span></a> for how the pieces fit together and <a class="reference internal" href="glossary.html"><span class="doc">Glossary (draft)</span></a> for
+the terms used here. Undecided points are marked <strong>FIXME</strong> and collected in
+<a class="reference internal" href="open_questions.html"><span class="doc">Open questions</span></a>.</p>
+<section id="errors">
+<h2>Errors<a class="headerlink" href="#errors" title="Link to this heading"></a></h2>
+<p>Error codes are defined in <code class="docutils literal notranslate"><span class="pre">include/errno.h</span></code> (branch
+<code class="docutils literal notranslate"><span class="pre">10-errno-implementation</span></code>). Each code is an unsigned macro; zero means
+success, and the high nibble groups codes by the layer that failed.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;errno.h&gt;</span><span class="w">   </span><span class="cm">/* libtrace's include/errno.h, see FIXME below */</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">ERRNO_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">log</span><span class="p">(</span><span class="s">"libtrace: %s"</span><span class="p">,</span><span class="w"> </span><span class="n">errno_to_string</span><span class="p">(</span><span class="n">err</span><span class="p">));</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 10.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Code</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERRNO_SUCCESS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x00</span></code></p></td>
+<td><p>Success.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Driver</strong> (<code class="docutils literal notranslate"><span class="pre">0x1x</span></code>)</p></td>
+<td></td>
+<td><p>Raised by the storage callbacks or the driver below them.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERRNO_DRIVER_NO_PORT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x11</span></code></p></td>
+<td><p>The driver has no port (peripheral instance) for the request.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ERRNO_DRIVER_NO_PARAMETER</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x12</span></code></p></td>
+<td><p>A required driver parameter is missing.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERRNO_DRIVER_FAILED</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x13</span></code></p></td>
+<td><p>The driver operation failed (e.g. a <code class="docutils literal notranslate"><span class="pre">read</span></code>, <code class="docutils literal notranslate"><span class="pre">write</span></code> or <code class="docutils literal notranslate"><span class="pre">erase</span></code>
+callback returned an error).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ERRNO_DRIVER_UNINITIALIZED</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x14</span></code></p></td>
+<td><p>The driver was used before being initialized.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERRNO_DRIVER_NO_HW_IMPL</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x15</span></code></p></td>
+<td><p>No hardware implementation exists for this target.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Device</strong> (<code class="docutils literal notranslate"><span class="pre">0x2x</span></code>)</p></td>
+<td></td>
+<td><p>Raised by the external memory device itself.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERRNO_DEVICE_FAILED_CONFIG</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x21</span></code></p></td>
+<td><p>The device could not be configured.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ERRNO_DEVICE_FAILED_COM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x22</span></code></p></td>
+<td><p>Communication with the device failed (bus error, no answer).</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Miscellaneous</strong> (<code class="docutils literal notranslate"><span class="pre">0x8x</span></code>)</p></td>
+<td></td>
+<td><p>Raised by libtrace itself.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ERRNO_MISC_INVALID_ARG</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x81</span></code></p></td>
+<td><p>Invalid argument or configuration: a <code class="docutils literal notranslate"><span class="pre">NULL</span></code> pointer, an unknown DTC
+id, or a layout that breaks the rules in <a class="reference internal" href="storage.html#storage-blocks"><span class="std std-ref">Blocks</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERRNO_MISC_FAILED_ALLOC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x82</span></code></p></td>
+<td><p>A static resource is exhausted (e.g. the DTC table is full).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ERRNO_MISC_UNSUPPORTED_OP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x83</span></code></p></td>
+<td><p>The operation is not supported in this configuration.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERRNO_MISC_UNKNOWN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x84</span></code></p></td>
+<td><p>Unspecified error.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ERRNO_MISC_TIMEOUT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x85</span></code></p></td>
+<td><p>An operation did not complete in time.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.errno_to_string">
+<span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">errno_to_string</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="n"><span class="pre">error_code</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.errno_to_string" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the macro name of <code class="docutils literal notranslate"><span class="pre">error_code</span></code> as a string (e.g.
+<code class="docutils literal notranslate"><span class="pre">&quot;ERRNO_DRIVER_FAILED&quot;</span></code>), or <code class="docutils literal notranslate"><span class="pre">&quot;UNKNOWN_ERROR_CODE&quot;</span></code> for a value not in
+the table. <code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">inline</span></code> in the header, so it costs nothing unless
+called. Meant for logs and the debug console.</p>
+</dd></dl>
+
+<p>Every function returns <code class="docutils literal notranslate"><span class="pre">ERRNO_MISC_INVALID_ARG</span></code> when a pointer argument is
+<code class="docutils literal notranslate"><span class="pre">NULL</span></code>. MISRA C:2012 Rule 17.7 requires the return value to be used; where
+an error is deliberately ignored (e.g. in an ISR), cast the call to
+<code class="docutils literal notranslate"><span class="pre">(void)</span></code>.</p>
+<dl class="c type">
+<dt class="sig sig-object c" id="c.ltr_err_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_err_t</span></span></span><a class="headerlink" href="#c.ltr_err_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Return type used in the signatures on this page for functions that can
+fail. It is not defined in the code yet: the implemented functions return
+<code class="docutils literal notranslate"><span class="pre">int</span></code>.</p>
+</dd></dl>
+
+<div class="admonition-todo admonition" id="id2">
+<p class="admonition-title">Todo</p>
+<p><strong>FIXME (error codes not wired in):</strong> the implemented functions
+(<code class="docutils literal notranslate"><span class="pre">LTr_init</span></code>, <code class="docutils literal notranslate"><span class="pre">LTr_register_dtc_impl</span></code>, <code class="docutils literal notranslate"><span class="pre">LTr_capture</span></code>,
+<code class="docutils literal notranslate"><span class="pre">circ_buffer_push</span></code>/<code class="docutils literal notranslate"><span class="pre">pop</span></code>) still return <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">-1</span></code> and do not use
+<code class="docutils literal notranslate"><span class="pre">errno.h</span></code>. Decide which code each failure returns and replace the
+<code class="docutils literal notranslate"><span class="pre">-1</span></code> returns.</p>
+</div>
+<div class="admonition-todo admonition" id="id3">
+<p class="admonition-title">Todo</p>
+<p><strong>FIXME (missing codes):</strong> the earlier design had two conditions with no
+<code class="docutils literal notranslate"><span class="pre">ERRNO_*</span></code> equivalent yet:</p>
+<ul class="simple">
+<li><p><em>nothing is stored</em> (<a class="reference internal" href="#c.ltr_last" title="ltr_last"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_last()</span></code></a> on an empty memory);</p></li>
+<li><p><em>a record was dropped</em> because the RAM queue or the event memory was
+full (<a class="reference internal" href="#c.ltr_capture" title="ltr_capture"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_capture()</span></code></a>, <a class="reference internal" href="#c.ltr_process" title="ltr_process"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_process()</span></code></a>).</p></li>
+</ul>
+<p>Options: add <code class="docutils literal notranslate"><span class="pre">ERRNO_MISC_NO_DATA</span></code> and <code class="docutils literal notranslate"><span class="pre">ERRNO_MISC_FULL</span></code>, or reuse
+<code class="docutils literal notranslate"><span class="pre">ERRNO_MISC_FAILED_ALLOC</span></code> for the full case. Their uses on this page are
+marked <em>(no code yet)</em>.</p>
+</div>
+<div class="admonition-todo admonition" id="id4">
+<p class="admonition-title">Todo</p>
+<p><strong>FIXME (error type and header name):</strong></p>
+<ul class="simple">
+<li><p>The macros are unsigned (<code class="docutils literal notranslate"><span class="pre">0x13U</span></code>) but functions return <code class="docutils literal notranslate"><span class="pre">int</span></code> and
+<a class="reference internal" href="#c.errno_to_string" title="errno_to_string"><code class="xref c c-func docutils literal notranslate"><span class="pre">errno_to_string()</span></code></a> takes <code class="docutils literal notranslate"><span class="pre">long</span></code>: mixing essential types breaks
+MISRA C:2012 Rule 10.3. Options: a <code class="docutils literal notranslate"><span class="pre">typedef</span> <span class="pre">uint8_t</span> <span class="pre">ltr_err_t;</span></code>
+used everywhere, or an <code class="docutils literal notranslate"><span class="pre">enum</span></code>. The previous draft used
+<code class="docutils literal notranslate"><span class="pre">typedef</span> <span class="pre">int16_t</span> <span class="pre">ltr_err_t</span></code> with negative codes so callers could test
+<code class="docutils literal notranslate"><span class="pre">err</span> <span class="pre">&lt;</span> <span class="pre">0</span></code>; with positive codes the test is <code class="docutils literal notranslate"><span class="pre">err</span> <span class="pre">!=</span> <span class="pre">ERRNO_SUCCESS</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">include/errno.h</span></code> is on the public include path, so it shadows the C
+library’s <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code> in every file that links <code class="docutils literal notranslate"><span class="pre">libtrace::trace</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">ERRNO_</span></code> prefix may also clash with application code. Consider
+<code class="docutils literal notranslate"><span class="pre">include/trace/errno.h</span></code> (included as <code class="docutils literal notranslate"><span class="pre">&lt;trace/errno.h&gt;</span></code>) and an
+<code class="docutils literal notranslate"><span class="pre">LTR_</span></code> prefix.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_STRUNGIFY</span></code> (sic) is defined but unused.</p></li>
+</ul>
+</div>
+</section>
+<section id="types">
+<h2>Types<a class="headerlink" href="#types" title="Link to this heading"></a></h2>
+<section id="scalars-and-enumerations">
+<h3>Scalars and enumerations<a class="headerlink" href="#scalars-and-enumerations" title="Link to this heading"></a></h3>
+<dl class="c type">
+<dt class="sig sig-object c" id="c.ltr_timestamp_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_timestamp_t</span></span></span><a class="headerlink" href="#c.ltr_timestamp_t" title="Link to this definition"></a><br /></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">typedef</span> <span class="pre">LTR_TIMESTAMP_T</span> <span class="pre">ltr_timestamp_t;</span></code></p>
+<p>Time value returned by the <code class="docutils literal notranslate"><span class="pre">timestamp</span></code> hook and stored in every record.
+Defaults to <code class="docutils literal notranslate"><span class="pre">uint32_t</span></code>; see <a class="reference internal" href="configuration.html"><span class="doc">Configuration (draft)</span></a>.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.ltr_result_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_result_t</span></span></span><a class="headerlink" href="#c.ltr_result_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Result of one check, passed to <a class="reference internal" href="#c.ltr_capture" title="ltr_capture"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_capture()</span></code></a>.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">LTR_PASSED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="n">LTR_FAILED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="p">}</span><span class="w"> </span><span class="n">ltr_result_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.ltr_debounce_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_debounce_t</span></span></span><a class="headerlink" href="#c.ltr_debounce_t" title="Link to this definition"></a><br /></dt>
+<dd><p><a class="reference internal" href="glossary.html#term-Debounce"><span class="xref std std-term">Debounce</span></a> method of a DTC.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">LTR_DEBOUNCE_COUNTER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">  </span><span class="cm">/* confirmed after N failures in a row */</span>
+<span class="w">    </span><span class="n">LTR_DEBOUNCE_TIME</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w">   </span><span class="cm">/* confirmed after failing for T */</span>
+<span class="p">}</span><span class="w"> </span><span class="n">ltr_debounce_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.ltr_full_policy_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_full_policy_t</span></span></span><a class="headerlink" href="#c.ltr_full_policy_t" title="Link to this definition"></a><br /></dt>
+<dd><p>What <a class="reference internal" href="#c.ltr_process" title="ltr_process"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_process()</span></code></a> does when the event memory is full; see
+<a class="reference internal" href="storage.html#storage-full-policy"><span class="std std-ref">When the memory is full</span></a>.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">LTR_OVERWRITE_OLDEST</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="n">LTR_KEEP_FIRST</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="p">}</span><span class="w"> </span><span class="n">ltr_full_policy_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="tables">
+<h3>Tables<a class="headerlink" href="#tables" title="Link to this heading"></a></h3>
+<dl class="c type">
+<dt class="sig sig-object c" id="c.ltr_dtc_desc_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_dtc_desc_t</span></span></span><a class="headerlink" href="#c.ltr_dtc_desc_t" title="Link to this definition"></a><br /></dt>
+<dd><p>One entry of the DTC table: the static descriptor of a <a class="reference internal" href="glossary.html#term-DTC"><span class="xref std std-term">DTC</span></a>.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w">       </span><span class="n">id</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ltr_debounce_t</span><span class="w"> </span><span class="n">debounce</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w">       </span><span class="n">threshold</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">ltr_dtc_desc_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">threshold</span></code> is a failure count for <code class="docutils literal notranslate"><span class="pre">LTR_DEBOUNCE_COUNTER</span></code>, or a
+duration in <a class="reference internal" href="#c.ltr_timestamp_t" title="ltr_timestamp_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_timestamp_t</span></code></a> units for <code class="docutils literal notranslate"><span class="pre">LTR_DEBOUNCE_TIME</span></code>.</p>
+<div class="admonition-todo admonition" id="id5">
+<p class="admonition-title">Todo</p>
+<p><strong>FIXME (threshold):</strong> one <code class="docutils literal notranslate"><span class="pre">uint32_t</span></code> whose meaning depends on
+<code class="docutils literal notranslate"><span class="pre">debounce</span></code> (smallest entry), or separate fields
+(<code class="docutils literal notranslate"><span class="pre">uint16_t</span> <span class="pre">count_threshold;</span> <span class="pre">ltr_timestamp_t</span> <span class="pre">time_threshold;</span></code>),
+which explain themselves but waste one field per entry. With a
+configurable <a class="reference internal" href="#c.ltr_timestamp_t" title="ltr_timestamp_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_timestamp_t</span></code></a>, a 64-bit timestamp would not
+fit in a <code class="docutils literal notranslate"><span class="pre">uint32_t</span></code> threshold.</p>
+</div>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.ltr_freeze_entry_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_freeze_entry_t</span></span></span><a class="headerlink" href="#c.ltr_freeze_entry_t" title="Link to this definition"></a><br /></dt>
+<dd><p>One variable copied into the <a class="reference internal" href="glossary.html#term-Freeze-frame"><span class="xref std std-term">freeze frame</span></a>.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">ptr</span><span class="p">;</span><span class="w">   </span><span class="cm">/* variable to copy */</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w">    </span><span class="n">size</span><span class="p">;</span><span class="w">  </span><span class="cm">/* in bytes */</span>
+<span class="p">}</span><span class="w"> </span><span class="n">ltr_freeze_entry_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>The table is shared by every DTC for now. The sum of all <code class="docutils literal notranslate"><span class="pre">size</span></code> fields
+must not exceed <code class="docutils literal notranslate"><span class="pre">LTR_FREEZE_FRAME_MAX</span></code>.</p>
+</dd></dl>
+
+</section>
+<section id="storage-callbacks">
+<h3>Storage callbacks<a class="headerlink" href="#storage-callbacks" title="Link to this heading"></a></h3>
+<p>libtrace never accesses memory itself. The application gives it three
+functions in <a class="reference internal" href="#c.ltr_config_t" title="ltr_config_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_config_t</span></code></a>, and libtrace calls them with offsets
+relative to the start of the <a class="reference internal" href="glossary.html#term-Event-memory"><span class="xref std std-term">event memory</span></a> region. The callback adds
+the region’s base address (for example, offset <code class="docutils literal notranslate"><span class="pre">0</span></code> may be FRAM address
+<code class="docutils literal notranslate"><span class="pre">0x1000</span></code>). The application never computes or tracks offsets: libtrace
+decides where every record goes.</p>
+<p>Each callback receives the <code class="docutils literal notranslate"><span class="pre">ctx</span></code> pointer from the configuration and returns
+<code class="docutils literal notranslate"><span class="pre">ERRNO_SUCCESS</span></code> on success or a non-zero <code class="docutils literal notranslate"><span class="pre">ERRNO_*</span></code> code on failure
+(usually from the driver or device groups). libtrace reports any failure as
+<code class="docutils literal notranslate"><span class="pre">ERRNO_DRIVER_FAILED</span></code>.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">ltr_err_t</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">ltr_read_fn</span><span class="p">)(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">off</span><span class="p">,</span>
+<span class="w">                                 </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">len</span><span class="p">);</span>
+<span class="k">typedef</span><span class="w"> </span><span class="n">ltr_err_t</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">ltr_write_fn</span><span class="p">)(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">off</span><span class="p">,</span>
+<span class="w">                                  </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">len</span><span class="p">);</span>
+<span class="k">typedef</span><span class="w"> </span><span class="n">ltr_err_t</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">ltr_erase_fn</span><span class="p">)(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">block</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c type">
+<dt class="sig sig-object c" id="c.ltr_read_fn">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_read_fn</span></span></span><a class="headerlink" href="#c.ltr_read_fn" title="Link to this definition"></a><br /></dt>
+<dd><p>Read <code class="docutils literal notranslate"><span class="pre">len</span></code> bytes at offset <code class="docutils literal notranslate"><span class="pre">off</span></code> of the event memory into <code class="docutils literal notranslate"><span class="pre">buf</span></code>.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.ltr_write_fn">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_write_fn</span></span></span><a class="headerlink" href="#c.ltr_write_fn" title="Link to this definition"></a><br /></dt>
+<dd><p>Write <code class="docutils literal notranslate"><span class="pre">len</span></code> bytes from <code class="docutils literal notranslate"><span class="pre">buf</span></code> at offset <code class="docutils literal notranslate"><span class="pre">off</span></code>. <code class="docutils literal notranslate"><span class="pre">off</span></code> and <code class="docutils literal notranslate"><span class="pre">len</span></code>
+are multiples of <code class="docutils literal notranslate"><span class="pre">write_unit</span></code>.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.ltr_erase_fn">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_erase_fn</span></span></span><a class="headerlink" href="#c.ltr_erase_fn" title="Link to this definition"></a><br /></dt>
+<dd><p>Erase block number <code class="docutils literal notranslate"><span class="pre">block</span></code> (bytes <code class="docutils literal notranslate"><span class="pre">block</span> <span class="pre">*</span> <span class="pre">block_size</span></code> up to the next
+block). Optional; see <a class="reference internal" href="storage.html"><span class="doc">Storage</span></a>.</p>
+</dd></dl>
+
+<div class="admonition-todo admonition" id="id6">
+<p class="admonition-title">Todo</p>
+<p><strong>FIXME (offset and length types):</strong> <code class="docutils literal notranslate"><span class="pre">uint32_t</span> <span class="pre">off</span></code> addresses up to
+4 GiB on every target. On a 16-bit MSP430, <code class="docutils literal notranslate"><span class="pre">size_t</span></code> is 16 bits, so a
+<code class="docutils literal notranslate"><span class="pre">size_t</span></code> offset could not address past 64 KiB. <code class="docutils literal notranslate"><span class="pre">len</span></code> is at most one
+record, so <code class="docutils literal notranslate"><span class="pre">size_t</span></code> (or <code class="docutils literal notranslate"><span class="pre">uint16_t</span></code>) is enough. Options:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span> <span class="pre">off,</span> <span class="pre">size_t</span> <span class="pre">len</span></code> (current draft): <code class="docutils literal notranslate"><span class="pre">len</span></code> matches
+<code class="docutils literal notranslate"><span class="pre">memcpy</span></code>/<code class="docutils literal notranslate"><span class="pre">sizeof</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span> <span class="pre">off,</span> <span class="pre">uint16_t</span> <span class="pre">len</span></code>: the same as OBDH 2.0’s
+<code class="docutils literal notranslate"><span class="pre">media_read</span></code>/<code class="docutils literal notranslate"><span class="pre">media_write</span></code>, so its callbacks become one-line
+wrappers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span></code> for both: one width everywhere, but casts at call sites.</p></li>
+</ul>
+<p>Offsets are always computed by libtrace from the head it restores at
+<a class="reference internal" href="#c.ltr_init" title="ltr_init"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_init()</span></code></a>, never by the modules or threads that report faults.
+Those only pass a DTC id to <a class="reference internal" href="#c.ltr_capture" title="ltr_capture"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_capture()</span></code></a>.</p>
+</div>
+</section>
+<section id="configuration-and-state">
+<h3>Configuration and state<a class="headerlink" href="#configuration-and-state" title="Link to this heading"></a></h3>
+<dl class="c type">
+<dt class="sig sig-object c" id="c.ltr_config_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_config_t</span></span></span><a class="headerlink" href="#c.ltr_config_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Configuration passed to <a class="reference internal" href="#c.ltr_init" title="ltr_init"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_init()</span></code></a>. Must remain valid for the
+lifetime of the instance, since libtrace keeps a pointer to it; usually a
+<code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">const</span></code> object.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/* Storage I/O */</span>
+<span class="w">    </span><span class="n">ltr_read_fn</span><span class="w">  </span><span class="n">read</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ltr_write_fn</span><span class="w"> </span><span class="n">write</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ltr_erase_fn</span><span class="w"> </span><span class="n">erase</span><span class="p">;</span><span class="w">          </span><span class="cm">/* optional, may be NULL */</span>
+<span class="w">    </span><span class="kt">void</span><span class="w">        </span><span class="o">*</span><span class="n">ctx</span><span class="p">;</span><span class="w">            </span><span class="cm">/* passed to every callback and hook */</span>
+
+<span class="w">    </span><span class="cm">/* Memory layout */</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">mem_size</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">block_size</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">write_unit</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/* Port hooks */</span>
+<span class="w">    </span><span class="n">ltr_timestamp_t</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">timestamp</span><span class="p">)(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">);</span>
+
+<span class="w">    </span><span class="cm">/* Tables */</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ltr_dtc_desc_t</span><span class="w">     </span><span class="o">*</span><span class="n">dtcs</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w">                  </span><span class="n">dtc_count</span><span class="p">;</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ltr_freeze_entry_t</span><span class="w"> </span><span class="o">*</span><span class="n">freeze</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w">                  </span><span class="n">freeze_count</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">ltr_full_policy_t</span><span class="w"> </span><span class="n">full_policy</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">ltr_config_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>Storage I/O:</strong> see <a class="reference internal" href="#storage-callbacks">Storage callbacks</a>. <code class="docutils literal notranslate"><span class="pre">ctx</span></code> is a user pointer
+forwarded to every callback and hook, for example a structure holding a
+driver handle and a mutex.</p>
+<p><strong>Memory layout</strong> (see <a class="reference internal" href="storage.html#storage-blocks"><span class="std std-ref">Blocks</span></a>): <code class="docutils literal notranslate"><span class="pre">mem_size</span></code> is the total
+size of the event memory in bytes; <code class="docutils literal notranslate"><span class="pre">block_size</span></code> must divide it, with at
+least 2 blocks; <code class="docutils literal notranslate"><span class="pre">write_unit</span></code> is the smallest programmable unit.</p>
+<p><strong>Port hooks:</strong> <code class="docutils literal notranslate"><span class="pre">timestamp</span></code> returns the current time in the application’s unit (ticks,
+seconds, mission elapsed time).</p>
+<p><strong>Tables:</strong> <code class="docutils literal notranslate"><span class="pre">dtcs</span></code> holds <code class="docutils literal notranslate"><span class="pre">dtc_count</span></code> entries (at most
+<code class="docutils literal notranslate"><span class="pre">LTR_MAX_DTCS</span></code>); <code class="docutils literal notranslate"><span class="pre">freeze</span></code> holds <code class="docutils literal notranslate"><span class="pre">freeze_count</span></code> entries.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.ltr_record_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_record_t</span></span></span><a class="headerlink" href="#c.ltr_record_t" title="Link to this definition"></a><br /></dt>
+<dd><p>One <a class="reference internal" href="glossary.html#term-DTC-record"><span class="xref std std-term">DTC record</span></a>, as passed to the <a class="reference internal" href="#c.ltr_dump" title="ltr_dump"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_dump()</span></code></a> callback and
+filled by <a class="reference internal" href="#c.ltr_last" title="ltr_last"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_last()</span></code></a>. See <a class="reference internal" href="packet.html"><span class="doc">Packet Structure</span></a> for the stored format.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w">        </span><span class="n">seq</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w">        </span><span class="n">dtc_id</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ltr_timestamp_t</span><span class="w"> </span><span class="n">timestamp</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w">        </span><span class="n">occurrences</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/* freeze frame: see FIXME below */</span>
+<span class="p">}</span><span class="w"> </span><span class="n">ltr_record_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="admonition-todo admonition" id="id7">
+<p class="admonition-title">Todo</p>
+<p><strong>FIXME (freeze frame in ltr_record_t):</strong></p>
+<ul class="simple">
+<li><p>Inline <code class="docutils literal notranslate"><span class="pre">uint8_t</span> <span class="pre">freeze[LTR_FREEZE_FRAME_MAX]</span></code>: a self-contained
+copy the application can keep or queue for the radio, at the cost
+of <code class="docutils literal notranslate"><span class="pre">LTR_FREEZE_FRAME_MAX</span></code> bytes of stack per record.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">uint8_t</span> <span class="pre">*freeze;</span> <span class="pre">uint16_t</span> <span class="pre">freeze_len;</span></code> pointing into an
+internal buffer, valid only during the callback: smallest stack use,
+but the application must copy it out, and <a class="reference internal" href="#c.ltr_last" title="ltr_last"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_last()</span></code></a> then
+needs a caller-supplied buffer.</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.ltr_dtc_status_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_dtc_status_t</span></span></span><a class="headerlink" href="#c.ltr_dtc_status_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Current <a class="reference internal" href="glossary.html#term-DTC-status"><span class="xref std std-term">DTC status</span></a>, kept in RAM.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w">     </span><span class="n">active</span><span class="p">;</span><span class="w">       </span><span class="cm">/* failing right now */</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w">     </span><span class="n">confirmed</span><span class="p">;</span><span class="w">    </span><span class="cm">/* passed the debounce */</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">occurrences</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">ltr_dtc_status_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.ltr_stats_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_stats_t</span></span></span><a class="headerlink" href="#c.ltr_stats_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Housekeeping counters of an instance, kept in RAM since the last
+<a class="reference internal" href="#c.ltr_init" title="ltr_init"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_init()</span></code></a>.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">dropped</span><span class="p">;</span><span class="w">    </span><span class="cm">/* records lost: queue or memory full */</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">io_errors</span><span class="p">;</span><span class="w">  </span><span class="cm">/* storage callbacks that failed */</span>
+<span class="p">}</span><span class="w"> </span><span class="n">ltr_stats_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.ltr_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_t</span></span></span><a class="headerlink" href="#c.ltr_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Library instance. Allocated by the application (static, global or on the
+stack of a long-lived task) and passed to every function. Its contents are
+private; its size is fixed at build time by the
+<a class="reference internal" href="configuration.html"><span class="doc">compile-time settings</span></a>.</p>
+</dd></dl>
+
+</section>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.ltr_init">
+<a class="reference internal" href="#c.ltr_err_t" title="ltr_err_t"><span class="n"><span class="pre">ltr_err_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_init</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.ltr_t" title="ltr_t"><span class="n"><span class="pre">ltr_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lt</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#c.ltr_config_t" title="ltr_config_t"><span class="n"><span class="pre">ltr_config_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">cfg</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.ltr_init" title="Link to this definition"></a><br /></dt>
+<dd><p>Configures an instance and recovers its event memory after a reboot.</p>
+<ul class="simple">
+<li><p>Validates the configuration (layout, table sizes, required pointers).</p></li>
+<li><p>Scans the event memory to restore the head and skip corrupted records;
+see <a class="reference internal" href="storage.html"><span class="doc">Storage</span></a>.</p></li>
+<li><p>When the event memory holds no valid libtrace records (first boot,
+blank or foreign data), formats it and starts empty; see
+<a class="reference internal" href="storage.html#storage-first-boot"><span class="std std-ref">First boot</span></a>.</p></li>
+<li><p>Resets the RAM queue, the <a class="reference internal" href="glossary.html#term-DTC-status"><span class="xref std std-term">DTC status</span></a> of every entry and the
+<a class="reference internal" href="#c.ltr_stats_t" title="ltr_stats_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_stats_t</span></code></a> counters.</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_SUCCESS</span></code>: ready, including after formatting.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_MISC_INVALID_ARG</span></code>: invalid configuration, such as <code class="docutils literal notranslate"><span class="pre">block_size</span></code> not
+dividing <code class="docutils literal notranslate"><span class="pre">mem_size</span></code>, fewer than 2 blocks, <code class="docutils literal notranslate"><span class="pre">dtc_count</span></code> above
+<code class="docutils literal notranslate"><span class="pre">LTR_MAX_DTCS</span></code>, a freeze frame above <code class="docutils literal notranslate"><span class="pre">LTR_FREEZE_FRAME_MAX</span></code>, a
+missing <code class="docutils literal notranslate"><span class="pre">read</span></code>, <code class="docutils literal notranslate"><span class="pre">write</span></code> or <code class="docutils literal notranslate"><span class="pre">timestamp</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_DRIVER_FAILED</span></code>: a storage callback failed during the scan.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.ltr_capture">
+<a class="reference internal" href="#c.ltr_err_t" title="ltr_err_t"><span class="n"><span class="pre">ltr_err_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_capture</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.ltr_t" title="ltr_t"><span class="n"><span class="pre">ltr_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lt</span></span>, <span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="n"><span class="pre">dtc_id</span></span>, <a class="reference internal" href="#c.ltr_result_t" title="ltr_result_t"><span class="n"><span class="pre">ltr_result_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">result</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.ltr_capture" title="Link to this definition"></a><br /></dt>
+<dd><p>Reports one check result. Safe to call from an interrupt, constant time,
+and never accesses the event memory.</p>
+<ul class="simple">
+<li><p>Updates the DTC’s <a class="reference internal" href="glossary.html#term-Debounce"><span class="xref std std-term">debounce</span></a> state.</p></li>
+<li><p>When the DTC first becomes confirmed, copies the <a class="reference internal" href="glossary.html#term-Freeze-frame"><span class="xref std std-term">freeze frame</span></a>
+inside the <a class="reference internal" href="configuration.html#platform-lock"><span class="std std-ref">platform lock</span></a> (interrupts masked), so
+multi-byte variables are not read mid-change, and
+places a DTC record in the RAM queue.</p></li>
+<li><p><strong>Spam protection:</strong> while the DTC stays confirmed, further failures only
+increase the occurrence counter in RAM. A new record is queued only on the
+next inactive → active transition.</p></li>
+<li><p>When the queue is full, the record is dropped and counted in
+<a class="reference internal" href="#c.ltr_stats_t" title="ltr_stats_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_stats_t</span></code></a>. It never waits.</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_SUCCESS</span></code>: the result was recorded (whether or not a record was
+queued).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_MISC_INVALID_ARG</span></code>: <code class="docutils literal notranslate"><span class="pre">dtc_id</span></code> is not in the DTC table, or <code class="docutils literal notranslate"><span class="pre">result</span></code> is
+not an <a class="reference internal" href="#c.ltr_result_t" title="ltr_result_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_result_t</span></code></a> value.</p></li>
+<li><p><em>(no code yet)</em>: a record had to be queued but the queue was full; it
+was dropped.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<p>In an ISR, where nothing can be done about an error, ignore it
+explicitly:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">void</span><span class="p">)</span><span class="n">ltr_capture</span><span class="p">(</span><span class="o">&amp;</span><span class="n">trace</span><span class="p">,</span> <span class="n">DTC_BATT_UNDERVOLT</span><span class="p">,</span> <span class="n">LTR_FAILED</span><span class="p">);</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.ltr_process">
+<a class="reference internal" href="#c.ltr_err_t" title="ltr_err_t"><span class="n"><span class="pre">ltr_err_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_process</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.ltr_t" title="ltr_t"><span class="n"><span class="pre">ltr_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.ltr_process" title="Link to this definition"></a><br /></dt>
+<dd><p>Called from a task or the main loop. The only function that writes to the
+event memory.</p>
+<ul class="simple">
+<li><p>Moves queued records into the event memory, following the block and
+padding rules in <a class="reference internal" href="storage.html"><span class="doc">Storage</span></a>.</p></li>
+<li><p>When the event memory is full, follows <code class="docutils literal notranslate"><span class="pre">full_policy</span></code>.</p></li>
+<li><p>When a DTC heals (goes back to passed), writes an update record with the
+final occurrence count.</p></li>
+<li><p>When records were dropped since the last call, writes a record saying
+how many; see <a class="reference internal" href="storage.html#storage-housekeeping"><span class="std std-ref">Housekeeping</span></a>.</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_SUCCESS</span></code>: the queue is empty.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_DRIVER_FAILED</span></code>: a write or erase failed. The record being written stays
+at the head of the queue and is retried on the next call.</p></li>
+<li><p><em>(no code yet)</em>: the event memory is full under <code class="docutils literal notranslate"><span class="pre">LTR_KEEP_FIRST</span></code>;
+queued records were dropped.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.ltr_dump">
+<a class="reference internal" href="#c.ltr_err_t" title="ltr_err_t"><span class="n"><span class="pre">ltr_err_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_dump</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.ltr_t" title="ltr_t"><span class="n"><span class="pre">ltr_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lt</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">cb</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">(</span></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">ctx</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#c.ltr_record_t" title="ltr_record_t"><span class="n"><span class="pre">ltr_record_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">rec</span></span><span class="p"><span class="pre">)</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">ctx</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.ltr_dump" title="Link to this definition"></a><br /></dt>
+<dd><p>Reads every stored DTC record, oldest to newest, for sending to ground or
+for review.</p>
+<ul class="simple">
+<li><p>Calls <code class="docutils literal notranslate"><span class="pre">cb</span></code> once per record, reading the event memory one record at a
+time (constant memory use).</p></li>
+<li><p>If the callback returns non-zero, the dump stops (e.g. radio link busy).</p></li>
+<li><p>Covers only what is already stored. Call <a class="reference internal" href="#c.ltr_process" title="ltr_process"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_process()</span></code></a> first to
+include records still in the queue.</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_SUCCESS</span></code>: every record was passed to <code class="docutils literal notranslate"><span class="pre">cb</span></code>, or none is stored.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_DRIVER_FAILED</span></code>: a read failed.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<div class="admonition-todo admonition" id="id8">
+<p class="admonition-title">Todo</p>
+<p><strong>FIXME (early stop):</strong> what <code class="docutils literal notranslate"><span class="pre">ltr_dump</span></code> returns when <code class="docutils literal notranslate"><span class="pre">cb</span></code> stops it:</p>
+<ul class="simple">
+<li><p>a dedicated code (e.g. <code class="docutils literal notranslate"><span class="pre">ERRNO_MISC_STOPPED</span></code>), so the caller can tell a complete dump
+from a partial one;</p></li>
+<li><p>the callback’s own value, passed through, so the application keeps
+its reason codes (but they mix with <a class="reference internal" href="#c.ltr_err_t" title="ltr_err_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_err_t</span></code></a>);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_SUCCESS</span></code>, leaving the application to track it in the callback.</p></li>
+</ul>
+<p>The type of <code class="docutils literal notranslate"><span class="pre">cb</span></code>’s return value (<code class="docutils literal notranslate"><span class="pre">int</span></code> or <a class="reference internal" href="#c.ltr_err_t" title="ltr_err_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_err_t</span></code></a>)
+follows from this choice.</p>
+</div>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.ltr_last">
+<a class="reference internal" href="#c.ltr_err_t" title="ltr_err_t"><span class="n"><span class="pre">ltr_err_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_last</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.ltr_t" title="ltr_t"><span class="n"><span class="pre">ltr_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lt</span></span>, <a class="reference internal" href="#c.ltr_record_t" title="ltr_record_t"><span class="n"><span class="pre">ltr_record_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">out</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.ltr_last" title="Link to this definition"></a><br /></dt>
+<dd><p>Copies the most recent stored DTC record. Constant time, because the head
+was restored at init.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_SUCCESS</span></code>: <code class="docutils literal notranslate"><span class="pre">*out</span></code> holds the record.</p></li>
+<li><p><em>(no code yet)</em>: nothing is stored; <code class="docutils literal notranslate"><span class="pre">*out</span></code> is unchanged.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_DRIVER_FAILED</span></code>: the read failed.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.ltr_clear">
+<a class="reference internal" href="#c.ltr_err_t" title="ltr_err_t"><span class="n"><span class="pre">ltr_err_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_clear</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.ltr_t" title="ltr_t"><span class="n"><span class="pre">ltr_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.ltr_clear" title="Link to this definition"></a><br /></dt>
+<dd><p>Clears the event memory (erasing blocks, or invalidating records when
+<code class="docutils literal notranslate"><span class="pre">erase</span></code> is <code class="docutils literal notranslate"><span class="pre">NULL</span></code>) and resets every DTC status. Call it after a dump has
+been received and confirmed on the ground.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_SUCCESS</span></code>: the event memory is empty.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_DRIVER_FAILED</span></code>: an erase or write failed; some records may remain.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.ltr_dtc_status">
+<a class="reference internal" href="#c.ltr_err_t" title="ltr_err_t"><span class="n"><span class="pre">ltr_err_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_dtc_status</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#c.ltr_t" title="ltr_t"><span class="n"><span class="pre">ltr_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lt</span></span>, <span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="n"><span class="pre">dtc_id</span></span>, <a class="reference internal" href="#c.ltr_dtc_status_t" title="ltr_dtc_status_t"><span class="n"><span class="pre">ltr_dtc_status_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">out</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.ltr_dtc_status" title="Link to this definition"></a><br /></dt>
+<dd><p><em>(Optional.)</em> Returns a DTC’s current status from RAM, without accessing
+the event memory.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_SUCCESS</span></code>: <code class="docutils literal notranslate"><span class="pre">*out</span></code> holds the status.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_MISC_INVALID_ARG</span></code>: <code class="docutils literal notranslate"><span class="pre">dtc_id</span></code> is not in the DTC table.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.ltr_stats">
+<a class="reference internal" href="#c.ltr_err_t" title="ltr_err_t"><span class="n"><span class="pre">ltr_err_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ltr_stats</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#c.ltr_t" title="ltr_t"><span class="n"><span class="pre">ltr_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lt</span></span>, <a class="reference internal" href="#c.ltr_stats_t" title="ltr_stats_t"><span class="n"><span class="pre">ltr_stats_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">out</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.ltr_stats" title="Link to this definition"></a><br /></dt>
+<dd><p>Copies the housekeeping counters of the instance. Does not access the
+event memory.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_SUCCESS</span></code>: <code class="docutils literal notranslate"><span class="pre">*out</span></code> holds the counters.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="storage.html" class="btn btn-neutral float-left" title="Storage" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="examples.html" class="btn btn-neutral float-right" title="Examples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Libtrace Contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Storage &mdash; libtrace dev documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=e27936c3" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=3ce10a4d"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="API Reference (draft)" href="api.html" />
+    <link rel="prev" title="Packet Structure" href="packet.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="index.html">
+    
+      <img src="_static/spacelab-logo-full-color-rgb-1000px@72ppi.png" class="logo" alt="Logo"/>
+  </a>
+    <div class="version">dev</div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started (draft)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration (draft)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="packet.html">Packet Structure</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Storage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#blocks">Blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#erasing">Erasing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#when-the-memory-is-full">When the memory is full</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#recovery-after-a-reboot">Recovery after a reboot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#write-failures">Write failures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#first-boot">First boot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#housekeeping">Housekeeping</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference (draft)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary (draft)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="open_questions.html">Open questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">libtrace</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Storage</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/storage.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="storage">
+<h1>Storage<a class="headerlink" href="#storage" title="Link to this heading"></a></h1>
+<p>The <a class="reference internal" href="glossary.html#term-Event-memory"><span class="xref std std-term">event memory</span></a> can live on any medium the application can read and
+write: external FRAM, EEPROM, a dedicated flash region, or an SD card.
+libtrace never accesses memory directly, only through the I/O functions given
+in <a class="reference internal" href="api.html#c.ltr_config_t" title="ltr_config_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_config_t</span></code></a>.</p>
+<section id="blocks">
+<span id="storage-blocks"></span><h2>Blocks<a class="headerlink" href="#blocks" title="Link to this heading"></a></h2>
+<p>A <a class="reference internal" href="glossary.html#term-Block"><span class="xref std std-term">block</span></a> is the unit in which the event memory is reclaimed when it is
+full. On flash it matches the erase sector; on byte-writable memories (FRAM,
+EEPROM) it is a logical size chosen by the user.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">block_size</span></code> must divide <code class="docutils literal notranslate"><span class="pre">mem_size</span></code>, and at least 2 blocks are
+required, so one can be reclaimed while the other keeps its records.</p></li>
+<li><p>Records are padded to <code class="docutils literal notranslate"><span class="pre">write_unit</span></code> (the smallest programmable unit: <code class="docutils literal notranslate"><span class="pre">1</span></code>
+for FRAM and EEPROM, e.g. <code class="docutils literal notranslate"><span class="pre">8</span></code> or <code class="docutils literal notranslate"><span class="pre">16</span></code> for some flash devices) and never
+cross a block boundary.</p></li>
+</ul>
+</section>
+<section id="erasing">
+<h2>Erasing<a class="headerlink" href="#erasing" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">erase</span></code> function is optional. Set it to <code class="docutils literal notranslate"><span class="pre">NULL</span></code> for memories that can
+be overwritten in place (FRAM, EEPROM): libtrace then invalidates old records
+by overwriting them.</p>
+<p>Records are append-only on every memory type. When a <a class="reference internal" href="glossary.html#term-DTC"><span class="xref std std-term">DTC</span></a> heals, a
+small update record with the final occurrence count is written instead of
+changing the original record.</p>
+</section>
+<section id="when-the-memory-is-full">
+<span id="storage-full-policy"></span><h2>When the memory is full<a class="headerlink" href="#when-the-memory-is-full" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">full_policy</span></code> in <a class="reference internal" href="api.html#c.ltr_config_t" title="ltr_config_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_config_t</span></code></a> chooses what happens:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">LTR_OVERWRITE_OLDEST</span></code></dt><dd><p>Reclaim the oldest block, which removes several records at once.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">LTR_KEEP_FIRST</span></code></dt><dd><p>Stop writing, keeping the first faults (often the root cause).</p>
+</dd>
+</dl>
+</section>
+<section id="recovery-after-a-reboot">
+<h2>Recovery after a reboot<a class="headerlink" href="#recovery-after-a-reboot" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="api.html#c.ltr_init" title="ltr_init"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_init()</span></code></a> scans the event memory: it finds the record with the
+highest <code class="docutils literal notranslate"><span class="pre">seq</span></code> to restore the head (where the next record goes), and checks
+every CRC so a record half-written during a power loss is skipped.</p>
+</section>
+<section id="write-failures">
+<h2>Write failures<a class="headerlink" href="#write-failures" title="Link to this heading"></a></h2>
+<p>If a write or erase fails, the record stays at the head of the RAM queue and
+<a class="reference internal" href="api.html#c.ltr_process" title="ltr_process"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_process()</span></code></a> retries it on its next call, so a transient fault (a
+bus glitch, a busy SD card) loses nothing. If the memory stays broken, the
+queue fills and new records are dropped and counted (see
+<a class="reference internal" href="#housekeeping">Housekeeping</a>).</p>
+</section>
+<section id="first-boot">
+<span id="storage-first-boot"></span><h2>First boot<a class="headerlink" href="#first-boot" title="Link to this heading"></a></h2>
+<p>When <a class="reference internal" href="api.html#c.ltr_init" title="ltr_init"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_init()</span></code></a> finds no valid libtrace records (blank memory,
+garbage, or data written by something else), it formats the event memory and
+starts empty, so a new or replaced memory works unattended.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This also means a wrong <code class="docutils literal notranslate"><span class="pre">mem_size</span></code> or base address in the storage
+callbacks silently overwrites whatever is there. Check the region before
+the first flight build.</p>
+</div>
+</section>
+<section id="housekeeping">
+<span id="storage-housekeeping"></span><h2>Housekeeping<a class="headerlink" href="#housekeeping" title="Link to this heading"></a></h2>
+<p>libtrace counts records it had to drop (RAM queue full, or event memory full
+under <code class="docutils literal notranslate"><span class="pre">LTR_KEEP_FIRST</span></code>) and storage callbacks that failed.
+<a class="reference internal" href="api.html#c.ltr_stats" title="ltr_stats"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_stats()</span></code></a> reads these counters from RAM, and
+<a class="reference internal" href="api.html#c.ltr_process" title="ltr_process"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_process()</span></code></a> also stores a small record saying how many records
+were dropped since the last one, so the losses reach the ground in a dump
+even across a reboot.</p>
+<div class="admonition-todo admonition" id="id1">
+<p class="admonition-title">Todo</p>
+<p><strong>TODO (housekeeping area):</strong> consider reserving a fixed region of the
+event memory just for housekeeping stats (drop and I/O error counters,
+boot count, last format time), instead of interleaving them with DTC
+records. That keeps them from being reclaimed by
+<code class="docutils literal notranslate"><span class="pre">LTR_OVERWRITE_OLDEST</span></code> and lets the ground read them without a full
+dump.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="packet.html" class="btn btn-neutral float-left" title="Packet Structure" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="api.html" class="btn btn-neutral float-right" title="API Reference (draft)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Libtrace Contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
