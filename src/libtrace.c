@@ -3,6 +3,7 @@
 #include "platform/lock.h"
 #include "stdio.h"
 #include "trace/trace.h"
+#include "../util/errno.h"
 
 static circular_buffer_t dtc_buffers[MAX_DTC_IDS] = {0};
 static LTr_config_t *lib_config;
@@ -21,7 +22,7 @@ int LTr_init(LTr_config_t *config) {
 int LTr_register_dtc_impl(uint8_t *data_frame, const uint32_t length,
                           const uint32_t debounce_max_count) {
   if (lib_config->number_dtcs >= MAX_DTC_IDS) {
-    return -1;
+    return ERRNO_MISC_LIMIT_REACHED;
   }
 
   uint8_t id = lib_config->number_dtcs;
@@ -38,7 +39,7 @@ int LTr_register_dtc_impl(uint8_t *data_frame, const uint32_t length,
 
 int LTr_capture(const LTr_dtc_id_t id, const LTr_dtc_ev_status_e status) {
   if (id >= lib_config->number_dtcs) {
-    return -1;
+    return ERRNO_MISC_LIMIT_REACHED;
   }
 
   LTr_dtc_frame_t *frame = &(lib_config->dtc_data_frames[id]);
