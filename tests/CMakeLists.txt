@@ -20,6 +20,7 @@ target_link_libraries(lib_test
         PkgConfig::CMOCKA
 )
 
-target_include_directories(circular_buffer_test
-    PRIVATE ../src
+target_include_directories(circular_buffer_test PRIVATE
+    ${PROJECT_SOURCE_DIR}/include
+    ${PROJECT_SOURCE_DIR}/src
 )
