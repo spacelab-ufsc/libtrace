@@ -14,9 +14,9 @@
 #else
 
 /*default interface so it can be tested*/
-void LTr_lock(void) { return; }
+static inline void ltr_lock(void) {}
 
-void LTr_unlock(void) { return; }
+static inline void ltr_unlock(void) {}
 // #error "Unsupported architecture"
 
 #endif

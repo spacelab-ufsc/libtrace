@@ -6,7 +6,7 @@
 /**
  * \brief Dtc id pointer type
  */
-typedef uint32_t LTr_dtc_id_t;
+typedef uint32_t ltr_dtc_id_t;
 
 /**
  * \brief Enum representing the sucess status of a DTC event.
@@ -14,6 +14,6 @@ typedef uint32_t LTr_dtc_id_t;
 typedef enum {
   LTR_CAPTURE_FAILED = 0,
   LTR_CAPTURE_PASSED,
-} LTr_dtc_ev_status_e;
+} ltr_dtc_ev_status_e;
 
 #endif // dtc_types_H_

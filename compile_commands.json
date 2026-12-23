@@ -1,0 +1,96 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-I/home/pedrofb/Desktop/Spacelab/libtrace/include",
+      "-I/home/pedrofb/Desktop/Spacelab/libtrace/src",
+      "-Os",
+      "-DNDEBUG",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Wshadow",
+      "-Wconversion",
+      "-ffreestanding",
+      "-fno-common",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-c",
+      "-o",
+      "CMakeFiles/trace.dir/src/dtc.c.o",
+      "/home/pedrofb/Desktop/Spacelab/libtrace/src/dtc.c"
+    ],
+    "directory": "/home/pedrofb/Desktop/Spacelab/libtrace/build",
+    "file": "/home/pedrofb/Desktop/Spacelab/libtrace/src/dtc.c",
+    "output": "/home/pedrofb/Desktop/Spacelab/libtrace/build/CMakeFiles/trace.dir/src/dtc.c.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-I/home/pedrofb/Desktop/Spacelab/libtrace/include",
+      "-I/home/pedrofb/Desktop/Spacelab/libtrace/src",
+      "-Os",
+      "-DNDEBUG",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Wshadow",
+      "-Wconversion",
+      "-ffreestanding",
+      "-fno-common",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-c",
+      "-o",
+      "CMakeFiles/trace.dir/src/libtrace.c.o",
+      "/home/pedrofb/Desktop/Spacelab/libtrace/src/libtrace.c"
+    ],
+    "directory": "/home/pedrofb/Desktop/Spacelab/libtrace/build",
+    "file": "/home/pedrofb/Desktop/Spacelab/libtrace/src/libtrace.c",
+    "output": "/home/pedrofb/Desktop/Spacelab/libtrace/build/CMakeFiles/trace.dir/src/libtrace.c.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-I/home/pedrofb/Desktop/Spacelab/libtrace/include",
+      "-I/home/pedrofb/Desktop/Spacelab/libtrace/src",
+      "-Os",
+      "-DNDEBUG",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Wshadow",
+      "-Wconversion",
+      "-ffreestanding",
+      "-fno-common",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-c",
+      "-o",
+      "CMakeFiles/trace.dir/src/media.c.o",
+      "/home/pedrofb/Desktop/Spacelab/libtrace/src/media.c"
+    ],
+    "directory": "/home/pedrofb/Desktop/Spacelab/libtrace/build",
+    "file": "/home/pedrofb/Desktop/Spacelab/libtrace/src/media.c",
+    "output": "/home/pedrofb/Desktop/Spacelab/libtrace/build/CMakeFiles/trace.dir/src/media.c.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-I/home/pedrofb/Desktop/Spacelab/libtrace/include",
+      "-Os",
+      "-DNDEBUG",
+      "-std=c99",
+      "-c",
+      "-o",
+      "CMakeFiles/lib_test.dir/lib_test.c.o",
+      "/home/pedrofb/Desktop/Spacelab/libtrace/tests/lib_test.c"
+    ],
+    "directory": "/home/pedrofb/Desktop/Spacelab/libtrace/build/tests",
+    "file": "/home/pedrofb/Desktop/Spacelab/libtrace/tests/lib_test.c",
+    "output": "/home/pedrofb/Desktop/Spacelab/libtrace/build/tests/CMakeFiles/lib_test.dir/lib_test.c.o"
+  }
+]
