@@ -34,12 +34,14 @@ test_dtc_frame_t dtc_frames[2] = {
 };
 
 static int lib_setup(void **state) {
+  uint8_t test_variable = 0x01;
+
   if (ltr_init(&config) != 0) {
     return -1;
   }
 
-  if (ltr_configure_media(0x00, 1024, 10, _write_handler, _read_handler,
-                          _erase_handler) != 0) {
+  if (ltr_configure_media(&test_variable, 1024, 10, _write_handler,
+                          _read_handler, _erase_handler) != 0) {
     return -1;
   }
 
