@@ -21,9 +21,9 @@ int ltr_init(ltr_config_t *config) {
 
 int ltr_configure_media(ltr_mem_address_t address, uint32_t size,
                         uint32_t number_of_sectors,
-                        ltr_write_handler_t write_handler,
-                        ltr_read_handler_t read_handler,
-                        ltr_erase_handler_t erase_handler) {
+                        ltr_write_handler_fn write_handler,
+                        ltr_read_handler_fn read_handler,
+                        ltr_erase_handler_fn erase_handler) {
   if (address == NULL) {
     return -1;
   }

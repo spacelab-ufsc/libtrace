@@ -7,9 +7,9 @@
 /**
  * \brief Pointer types to reference read/write handlers.
  */
-typedef int (*ltr_write_handler_t)(uint8_t *data, uint8_t size);
-typedef int (*ltr_read_handler_t)(uint8_t *data, uint8_t size);
-typedef int (*ltr_erase_handler_t)(uint32_t sector);
+typedef int (*ltr_write_handler_fn)(uint8_t *data, uint8_t size);
+typedef int (*ltr_read_handler_fn)(uint8_t *data, uint8_t size);
+typedef int (*ltr_erase_handler_fn)(uint32_t block);
 
 /**
  * \brief type representing time elapsed in milliseconds;
@@ -61,14 +61,5 @@ enum {
   LTR_SPOL_RAM = 0 << 6,
   LTR_SPOL_FLASH = 1 << 6
 };
-
-/**
- * Main context, contains all data set by the user,
- * as well as some minor statistics?
- */
-typedef struct {
-  ltr_config_t conf;
-  ltr_policy_t policy;
-} ltr_ctx_t;
 
 #endif // LIBTRACE_TYPES_H
