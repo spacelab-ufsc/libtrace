@@ -4,9 +4,9 @@ Overview
 
 libtrace records fault events on embedded systems, following the lifecycle of
 automotive Diagnostic Trouble Codes (:term:`DTCs <DTC>`). It is agnostic to
-the MCU, OS and memory technology: the application provides the storage access
-functions and the platform hooks, and libtrace manages the layout, integrity
-and lifecycle of the stored records.
+the MCU, OS and memory technology, therefore all function hooks related to memory access and
+other direct interfaces with the hardware are provided by the user application, while 
+libtrace manages the layout, integrity and lifecycle of the stored records.
 
 Instances
 =========

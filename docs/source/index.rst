@@ -2,10 +2,12 @@
 libtrace
 ********
 
-libtrace is a tiny, modular library for error tracking and recording,
-developed by SpaceLab. It provides a compact packet structure to describe
-errors and events, and a pluggable storage layer to record them, so it can be
-integrated into resource-constrained embedded systems.
+Welcome to the official documentation of **libtrace**.
+
+libtrace is an error tracking and recording library developed by SpaceLab at the Federal University of 
+Santa Catarina (UFSC) for embedded applications and nanosatellites. Its primary objective is to provide an
+lightweight and reliable worktool to find and troubleshoot problems that appear before and during the operation
+of complex systems in risk-prone environments.
 
 .. toctree::
     :maxdepth: 3
