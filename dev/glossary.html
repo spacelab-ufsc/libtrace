@@ -94,9 +94,13 @@ confirmed only after enough failures in a row (counter-based) or after
 failing for long enough (time-based). A <code class="docutils literal notranslate"><span class="pre">LTR_PASSED</span></code> report resets the
 debounce.</p>
 </dd>
-<dt id="term-DTC">DTC<a class="headerlink" href="#term-DTC" title="Link to this term"></a></dt><dd><p>Diagnostic Trouble Code. An id for one fault condition (e.g.
+<dt id="term-DTC">DTC<a class="headerlink" href="#term-DTC" title="Link to this term"></a></dt><dd><p>Diagnostic Trouble Code. An ID for one fault condition (e.g.
 <code class="docutils literal notranslate"><span class="pre">DTC_BATT_UNDERVOLT</span></code>). Each DTC has a static descriptor in the DTC
-table.</p>
+frame table.</p>
+</dd>
+<dt id="term-DTC-Frame">DTC Frame<a class="headerlink" href="#term-DTC-Frame" title="Link to this term"></a></dt><dd><p>Each unique DTC ID has its associate frame. This represent the header data of the DTC,
+as well as the memory region from where DTC data will be retrieved when <a class="reference internal" href="api.html#c.ltr_capture" title="ltr_capture"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_capture()</span></code></a> is called;
+See <a class="reference internal" href="api.html"><span class="doc">API Reference (draft)</span></a>.</p>
 </dd>
 <dt id="term-DTC-record">DTC record<a class="headerlink" href="#term-DTC-record" title="Link to this term"></a></dt><dd><p>A fixed-size entry in the <a class="reference internal" href="#term-Event-memory"><span class="xref std std-term">event memory</span></a>. See <a class="reference internal" href="packet.html"><span class="doc">Packet Structure</span></a>.</p>
 </dd>
@@ -104,10 +108,12 @@ table.</p>
 (passed the <a class="reference internal" href="#term-Debounce"><span class="xref std std-term">debounce</span></a>) and an occurrence counter.</p>
 </dd>
 <dt id="term-Event-memory">Event memory<a class="headerlink" href="#term-Event-memory" title="Link to this term"></a></dt><dd><p>The non-volatile region where <a class="reference internal" href="#term-DTC-record"><span class="xref std std-term">DTC records</span></a> are
-stored. See <a class="reference internal" href="storage.html"><span class="doc">Storage</span></a>.</p>
+stored in memory. See <a class="reference internal" href="storage.html"><span class="doc">Storage</span></a>.</p>
 </dd>
 <dt id="term-Freeze-frame">Freeze frame<a class="headerlink" href="#term-Freeze-frame" title="Link to this term"></a></dt><dd><p>A copy of selected variables taken at the moment a <a class="reference internal" href="#term-DTC"><span class="xref std std-term">DTC</span></a> is
 confirmed.</p>
+</dd>
+<dt id="term-Media">Media<a class="headerlink" href="#term-Media" title="Link to this term"></a></dt><dd><p>Non-volatile memory that will be used to store the <a class="reference internal" href="#term-DTC-record"><span class="xref std std-term">DTC records</span></a>.</p>
 </dd>
 <dt id="term-Report">Report<a class="headerlink" href="#term-Report" title="Link to this term"></a></dt><dd><p>The application checks a condition and reports <code class="docutils literal notranslate"><span class="pre">LTR_FAILED</span></code> or
 <code class="docutils literal notranslate"><span class="pre">LTR_PASSED</span></code> for a <a class="reference internal" href="#term-DTC"><span class="xref std std-term">DTC</span></a>.</p>

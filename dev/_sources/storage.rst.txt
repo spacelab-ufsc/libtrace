@@ -13,11 +13,13 @@ Blocks
 ======
 
 A :term:`block` is the unit in which the event memory is reclaimed when it is
-full. On flash it matches the erase sector; on byte-writable memories (FRAM,
-EEPROM) it is a logical size chosen by the user.
+full. On flash it should match the erase sector, though the size of each block and the number
+of blocks interpreted by libtrace is user-defined.
 
 - ``block_size`` must divide ``mem_size``, and at least 2 blocks are
   required, so one can be reclaimed while the other keeps its records.
+
+  .. I dont know if this is right or not
 - Records are padded to ``write_unit`` (the smallest programmable unit: ``1``
   for FRAM and EEPROM, e.g. ``8`` or ``16`` for some flash devices) and never
   cross a block boundary.
@@ -26,12 +28,7 @@ Erasing
 =======
 
 The ``erase`` function is optional. Set it to ``NULL`` for memories that can
-be overwritten in place (FRAM, EEPROM): libtrace then invalidates old records
-by overwriting them.
-
-Records are append-only on every memory type. When a :term:`DTC` heals, a
-small update record with the final occurrence count is written instead of
-changing the original record.
+be overwritten in place (FRAM, EEPROM).
 
 .. _storage-full-policy:
 
@@ -83,7 +80,7 @@ Housekeeping
 ============
 
 libtrace counts records it had to drop (RAM queue full, or event memory full
-under ``LTR_KEEP_FIRST``) and storage callbacks that failed.
+under ``LTR_KEEP_FIRST``) and other relevant data about its process.
 :c:func:`ltr_stats` reads these counters from RAM, and
 :c:func:`ltr_process` also stores a small record saying how many records
 were dropped since the last one, so the losses reach the ground in a dump

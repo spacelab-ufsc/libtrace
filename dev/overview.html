@@ -446,9 +446,9 @@ window.runMermaid = runMermaid;</script>
 <h1>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h1>
 <p>libtrace records fault events on embedded systems, following the lifecycle of
 automotive Diagnostic Trouble Codes (<a class="reference internal" href="glossary.html#term-DTC"><span class="xref std std-term">DTCs</span></a>). It is agnostic to
-the MCU, OS and memory technology: the application provides the storage access
-functions and the platform hooks, and libtrace manages the layout, integrity
-and lifecycle of the stored records.</p>
+the MCU, OS and memory technology, therefore all function hooks related to memory access and
+other direct interfaces with the hardware are provided by the user application, while
+libtrace manages the layout, integrity and lifecycle of the stored records.</p>
 <section id="instances">
 <h2>Instances<a class="headerlink" href="#instances" title="Link to this heading"></a></h2>
 <p>Every function receives a pointer to a library instance (<a class="reference internal" href="api.html#c.ltr_t" title="ltr_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_t</span></code></a>),

@@ -4,14 +4,14 @@ Configuration (draft)
 
 libtrace is configured in two places:
 
-- **At build time**, in ``ltr_config.h``: limits that fix the size of
-  :c:type:`ltr_t`, so libtrace needs no ``malloc`` and no libc.
-- **At run time**, in :c:type:`ltr_config_t`: everything that may differ
-  between instances (memory layout, :ref:`full policy <storage-full-policy>`,
-  DTC and freeze frame tables).
+- **At build time**, ``ltr_config.h`` defines macros that configure compile-time settings, 
+  so libtrace needs no heap allocation.
+- **At run time**, :c:type:`ltr_config_t` lets the user define runtime settings by populating the
+  fields of this struct and passing it to ltr_init() when initializing the library. It contains any configurations that may differ 
+  between instances (such as :ref:`full policy <storage-full-policy>`).
 
-The critical section is not configured at all: it is chosen from the target
-architecture when libtrace is compiled; see :ref:`platform-lock`.
+The critical section is not configured at all, as the necessary function to mask the interrupts of a 
+specific architecture is build into the library and automatically chosen depending on the compile configuration; see :ref:`platform-lock`.
 
 Compile-time settings
 =====================
@@ -26,17 +26,16 @@ passed with ``-DLTR_CONFIG_FILE="my_ltr_config.h"``.
    * - Macro
      - Purpose
    * - ``LTR_MAX_DTCS``
-     - Maximum number of entries in a DTC table (sizes the status array in
-       :c:type:`ltr_t`)
+     - Maximum number of distinct DTC IDs (each ID has its own :term:`Freeze Frame` region)
+   * - ``LTR_MAX_DTC_PER_ID``
+     - Maximum number of entries with a specific DTC ID
    * - ``LTR_QUEUE_DEPTH``
      - RAM queue size (records waiting for :c:func:`ltr_process`)
    * - ``LTR_FREEZE_FRAME_MAX``
      - Maximum :term:`freeze frame` size in bytes
    * - ``LTR_TIMESTAMP_T``
      - Type of :c:type:`ltr_timestamp_t`, stored in every record. Defaults
-       to ``uint32_t``: seconds wrap after 136 years, milliseconds after
-       49 days. Use ``uint64_t`` if that is not enough; every record grows
-       by 4 bytes.
+       to ``uint32_t``
 
 .. _platform-lock:
 
@@ -84,6 +83,8 @@ predefined macros:
 No configuration is needed and there are no ``lock``/``unlock`` hooks in
 :c:type:`ltr_config_t`. Things to know when porting:
 
+- **When using libtrace in a RTOS application,** the use of syncronization tools (such as semaphores and mutexes)
+  are recomended to avoid corrupting dtc record data.
 - **All maskable interrupts are blocked** while the lock is held, including
   ones unrelated to libtrace, and with them the RTOS scheduler. libtrace keeps
   the section short (a debounce update and a copy of at most

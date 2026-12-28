@@ -85,24 +85,6 @@
 <p>Design points not decided yet. Each one is described where it applies.</p>
 <div class="admonition-todo admonition">
 <p class="admonition-title">Todo</p>
-<p><strong>FIXME (API naming):</strong> the implementation uses <code class="docutils literal notranslate"><span class="pre">LTr_</span></code> for functions
-and types (<code class="docutils literal notranslate"><span class="pre">LTr_init</span></code>, <code class="docutils literal notranslate"><span class="pre">LTr_capture</span></code>, <code class="docutils literal notranslate"><span class="pre">LTr_config_t</span></code>),
-<code class="docutils literal notranslate"><span class="pre">LTR_CAPTURE_PASSED</span></code>/<code class="docutils literal notranslate"><span class="pre">LTR_CAPTURE_FAILED</span></code> for results, and
-<code class="docutils literal notranslate"><span class="pre">ERRNO_</span></code> for error codes, while this page uses <code class="docutils literal notranslate"><span class="pre">ltr_</span></code>/<code class="docutils literal notranslate"><span class="pre">LTR_</span></code>. Pick
-one convention and align code and docs.</p>
-</div>
-<p class="todo-source">(The <a class="reference internal" href="api.html#id1"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 13.)</p>
-<div class="admonition-todo admonition">
-<p class="admonition-title">Todo</p>
-<p><strong>FIXME (error codes not wired in):</strong> the implemented functions
-(<code class="docutils literal notranslate"><span class="pre">LTr_init</span></code>, <code class="docutils literal notranslate"><span class="pre">LTr_register_dtc_impl</span></code>, <code class="docutils literal notranslate"><span class="pre">LTr_capture</span></code>,
-<code class="docutils literal notranslate"><span class="pre">circ_buffer_push</span></code>/<code class="docutils literal notranslate"><span class="pre">pop</span></code>) still return <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">-1</span></code> and do not use
-<code class="docutils literal notranslate"><span class="pre">errno.h</span></code>. Decide which code each failure returns and replace the
-<code class="docutils literal notranslate"><span class="pre">-1</span></code> returns.</p>
-</div>
-<p class="todo-source">(The <a class="reference internal" href="api.html#id2"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 116.)</p>
-<div class="admonition-todo admonition">
-<p class="admonition-title">Todo</p>
 <p><strong>FIXME (missing codes):</strong> the earlier design had two conditions with no
 <code class="docutils literal notranslate"><span class="pre">ERRNO_*</span></code> equivalent yet:</p>
 <ul class="simple">
@@ -114,36 +96,7 @@ full (<a class="reference internal" href="#c.ltr_capture" title="ltr_capture"><c
 <code class="docutils literal notranslate"><span class="pre">ERRNO_MISC_FAILED_ALLOC</span></code> for the full case. Their uses on this page are
 marked <em>(no code yet)</em>.</p>
 </div>
-<p class="todo-source">(The <a class="reference internal" href="api.html#id3"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 124.)</p>
-<div class="admonition-todo admonition">
-<p class="admonition-title">Todo</p>
-<p><strong>FIXME (error type and header name):</strong></p>
-<ul class="simple">
-<li><p>The macros are unsigned (<code class="docutils literal notranslate"><span class="pre">0x13U</span></code>) but functions return <code class="docutils literal notranslate"><span class="pre">int</span></code> and
-<a class="reference internal" href="#c.errno_to_string" title="errno_to_string"><code class="xref c c-func docutils literal notranslate"><span class="pre">errno_to_string()</span></code></a> takes <code class="docutils literal notranslate"><span class="pre">long</span></code>: mixing essential types breaks
-MISRA C:2012 Rule 10.3. Options: a <code class="docutils literal notranslate"><span class="pre">typedef</span> <span class="pre">uint8_t</span> <span class="pre">ltr_err_t;</span></code>
-used everywhere, or an <code class="docutils literal notranslate"><span class="pre">enum</span></code>. The previous draft used
-<code class="docutils literal notranslate"><span class="pre">typedef</span> <span class="pre">int16_t</span> <span class="pre">ltr_err_t</span></code> with negative codes so callers could test
-<code class="docutils literal notranslate"><span class="pre">err</span> <span class="pre">&lt;</span> <span class="pre">0</span></code>; with positive codes the test is <code class="docutils literal notranslate"><span class="pre">err</span> <span class="pre">!=</span> <span class="pre">ERRNO_SUCCESS</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">include/errno.h</span></code> is on the public include path, so it shadows the C
-library’s <code class="docutils literal notranslate"><span class="pre">&lt;errno.h&gt;</span></code> in every file that links <code class="docutils literal notranslate"><span class="pre">libtrace::trace</span></code>.
-The <code class="docutils literal notranslate"><span class="pre">ERRNO_</span></code> prefix may also clash with application code. Consider
-<code class="docutils literal notranslate"><span class="pre">include/trace/errno.h</span></code> (included as <code class="docutils literal notranslate"><span class="pre">&lt;trace/errno.h&gt;</span></code>) and an
-<code class="docutils literal notranslate"><span class="pre">LTR_</span></code> prefix.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">ERRNO_STRUNGIFY</span></code> (sic) is defined but unused.</p></li>
-</ul>
-</div>
-<p class="todo-source">(The <a class="reference internal" href="api.html#id4"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 137.)</p>
-<div class="admonition-todo admonition">
-<p class="admonition-title">Todo</p>
-<p><strong>FIXME (threshold):</strong> one <code class="docutils literal notranslate"><span class="pre">uint32_t</span></code> whose meaning depends on
-<code class="docutils literal notranslate"><span class="pre">debounce</span></code> (smallest entry), or separate fields
-(<code class="docutils literal notranslate"><span class="pre">uint16_t</span> <span class="pre">count_threshold;</span> <span class="pre">ltr_timestamp_t</span> <span class="pre">time_threshold;</span></code>),
-which explain themselves but waste one field per entry. With a
-configurable <a class="reference internal" href="#c.ltr_timestamp_t" title="ltr_timestamp_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_timestamp_t</span></code></a>, a 64-bit timestamp would not
-fit in a <code class="docutils literal notranslate"><span class="pre">uint32_t</span></code> threshold.</p>
-</div>
-<p class="todo-source">(The <a class="reference internal" href="api.html#id5"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 219.)</p>
+<p class="todo-source">(The <a class="reference internal" href="api.html#id1"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 112.)</p>
 <div class="admonition-todo admonition">
 <p class="admonition-title">Todo</p>
 <p><strong>FIXME (offset and length types):</strong> <code class="docutils literal notranslate"><span class="pre">uint32_t</span> <span class="pre">off</span></code> addresses up to
@@ -162,21 +115,7 @@ wrappers.</p></li>
 <a class="reference internal" href="#c.ltr_init" title="ltr_init"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_init()</span></code></a>, never by the modules or threads that report faults.
 Those only pass a DTC id to <a class="reference internal" href="#c.ltr_capture" title="ltr_capture"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_capture()</span></code></a>.</p>
 </div>
-<p class="todo-source">(The <a class="reference internal" href="api.html#id6"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 279.)</p>
-<div class="admonition-todo admonition">
-<p class="admonition-title">Todo</p>
-<p><strong>FIXME (freeze frame in ltr_record_t):</strong></p>
-<ul class="simple">
-<li><p>Inline <code class="docutils literal notranslate"><span class="pre">uint8_t</span> <span class="pre">freeze[LTR_FREEZE_FRAME_MAX]</span></code>: a self-contained
-copy the application can keep or queue for the radio, at the cost
-of <code class="docutils literal notranslate"><span class="pre">LTR_FREEZE_FRAME_MAX</span></code> bytes of stack per record.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">uint8_t</span> <span class="pre">*freeze;</span> <span class="pre">uint16_t</span> <span class="pre">freeze_len;</span></code> pointing into an
-internal buffer, valid only during the callback: smallest stack use,
-but the application must copy it out, and <a class="reference internal" href="#c.ltr_last" title="ltr_last"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_last()</span></code></a> then
-needs a caller-supplied buffer.</p></li>
-</ul>
-</div>
-<p class="todo-source">(The <a class="reference internal" href="api.html#id7"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 361.)</p>
+<p class="todo-source">(The <a class="reference internal" href="api.html#id2"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 223.)</p>
 <div class="admonition-todo admonition">
 <p class="admonition-title">Todo</p>
 <p><strong>FIXME (early stop):</strong> what <code class="docutils literal notranslate"><span class="pre">ltr_dump</span></code> returns when <code class="docutils literal notranslate"><span class="pre">cb</span></code> stops it:</p>
@@ -190,7 +129,7 @@ its reason codes (but they mix with <a class="reference internal" href="#c.ltr_e
 <p>The type of <code class="docutils literal notranslate"><span class="pre">cb</span></code>’s return value (<code class="docutils literal notranslate"><span class="pre">int</span></code> or <a class="reference internal" href="#c.ltr_err_t" title="ltr_err_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_err_t</span></code></a>)
 follows from this choice.</p>
 </div>
-<p class="todo-source">(The <a class="reference internal" href="api.html#id8"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 492.)</p>
+<p class="todo-source">(The <a class="reference internal" href="api.html#id3"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/api.rst, line 391.)</p>
 <div class="admonition-todo admonition">
 <p class="admonition-title">Todo</p>
 <p><strong>FIXME (platform lock):</strong> issues found in the current implementation:</p>
@@ -218,7 +157,7 @@ hooks in <a class="reference internal" href="api.html#c.ltr_config_t" title="ltr
 e.g. a <code class="docutils literal notranslate"><span class="pre">LTR_PLATFORM_LOCK_FILE</span></code> macro.</p></li>
 </ul>
 </div>
-<p class="todo-source">(The <a class="reference internal" href="configuration.html#id2"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/configuration.rst, line 107.)</p>
+<p class="todo-source">(The <a class="reference internal" href="configuration.html#id2"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/configuration.rst, line 108.)</p>
 <div class="admonition-todo admonition">
 <p class="admonition-title">Todo</p>
 <p><strong>FIXME (memory lane):</strong> the Memory lane is a first sketch. To design:
@@ -237,7 +176,7 @@ records. That keeps them from being reclaimed by
 <code class="docutils literal notranslate"><span class="pre">LTR_OVERWRITE_OLDEST</span></code> and lets the ground read them without a full
 dump.</p>
 </div>
-<p class="todo-source">(The <a class="reference internal" href="storage.html#id1"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/storage.rst, line 92.)</p>
+<p class="todo-source">(The <a class="reference internal" href="storage.html#id1"><em>original entry</em></a> is located in /home/runner/work/libtrace/libtrace/docs/source/storage.rst, line 89.)</p>
 </section>
 
 

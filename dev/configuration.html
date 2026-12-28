@@ -88,14 +88,14 @@
 <h1>Configuration (draft)<a class="headerlink" href="#configuration-draft" title="Link to this heading"></a></h1>
 <p>libtrace is configured in two places:</p>
 <ul class="simple">
-<li><p><strong>At build time</strong>, in <code class="docutils literal notranslate"><span class="pre">ltr_config.h</span></code>: limits that fix the size of
-<a class="reference internal" href="api.html#c.ltr_t" title="ltr_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_t</span></code></a>, so libtrace needs no <code class="docutils literal notranslate"><span class="pre">malloc</span></code> and no libc.</p></li>
-<li><p><strong>At run time</strong>, in <a class="reference internal" href="api.html#c.ltr_config_t" title="ltr_config_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_config_t</span></code></a>: everything that may differ
-between instances (memory layout, <a class="reference internal" href="storage.html#storage-full-policy"><span class="std std-ref">full policy</span></a>,
-DTC and freeze frame tables).</p></li>
+<li><p><strong>At build time</strong>, <code class="docutils literal notranslate"><span class="pre">ltr_config.h</span></code> defines macros that configure compile-time settings,
+so libtrace needs no heap allocation.</p></li>
+<li><p><strong>At run time</strong>, <a class="reference internal" href="api.html#c.ltr_config_t" title="ltr_config_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_config_t</span></code></a> lets the user define runtime settings by populating the
+fields of this struct and passing it to ltr_init() when initializing the library. It contains any configurations that may differ
+between instances (such as <a class="reference internal" href="storage.html#storage-full-policy"><span class="std std-ref">full policy</span></a>).</p></li>
 </ul>
-<p>The critical section is not configured at all: it is chosen from the target
-architecture when libtrace is compiled; see <a class="reference internal" href="#platform-lock"><span class="std std-ref">Platform lock</span></a>.</p>
+<p>The critical section is not configured at all, as the necessary function to mask the interrupts of a
+specific architecture is build into the library and automatically chosen depending on the compile configuration; see <a class="reference internal" href="#platform-lock"><span class="std std-ref">Platform lock</span></a>.</p>
 <section id="compile-time-settings">
 <h2>Compile-time settings<a class="headerlink" href="#compile-time-settings" title="Link to this heading"></a></h2>
 <p>Defaults are defined in <code class="docutils literal notranslate"><span class="pre">ltr_config.h</span></code> and can be overridden by a user file
@@ -112,20 +112,20 @@ passed with <code class="docutils literal notranslate"><span class="pre">-DLTR_C
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LTR_MAX_DTCS</span></code></p></td>
-<td><p>Maximum number of entries in a DTC table (sizes the status array in
-<a class="reference internal" href="api.html#c.ltr_t" title="ltr_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_t</span></code></a>)</p></td>
+<td><p>Maximum number of distinct DTC IDs (each ID has its own <a class="reference internal" href="glossary.html#term-Freeze-frame"><span class="xref std std-term">Freeze Frame</span></a> region)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LTR_QUEUE_DEPTH</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LTR_MAX_DTC_PER_ID</span></code></p></td>
+<td><p>Maximum number of entries with a specific DTC ID</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LTR_QUEUE_DEPTH</span></code></p></td>
 <td><p>RAM queue size (records waiting for <a class="reference internal" href="api.html#c.ltr_process" title="ltr_process"><code class="xref c c-func docutils literal notranslate"><span class="pre">ltr_process()</span></code></a>)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LTR_FREEZE_FRAME_MAX</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LTR_FREEZE_FRAME_MAX</span></code></p></td>
 <td><p>Maximum <a class="reference internal" href="glossary.html#term-Freeze-frame"><span class="xref std std-term">freeze frame</span></a> size in bytes</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LTR_TIMESTAMP_T</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LTR_TIMESTAMP_T</span></code></p></td>
 <td><p>Type of <a class="reference internal" href="api.html#c.ltr_timestamp_t" title="ltr_timestamp_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_timestamp_t</span></code></a>, stored in every record. Defaults
-to <code class="docutils literal notranslate"><span class="pre">uint32_t</span></code>: seconds wrap after 136 years, milliseconds after
-49 days. Use <code class="docutils literal notranslate"><span class="pre">uint64_t</span></code> if that is not enough; every record grows
-by 4 bytes.</p></td>
+to <code class="docutils literal notranslate"><span class="pre">uint32_t</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -179,6 +179,8 @@ PC.</p></td>
 <p>No configuration is needed and there are no <code class="docutils literal notranslate"><span class="pre">lock</span></code>/<code class="docutils literal notranslate"><span class="pre">unlock</span></code> hooks in
 <a class="reference internal" href="api.html#c.ltr_config_t" title="ltr_config_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">ltr_config_t</span></code></a>. Things to know when porting:</p>
 <ul class="simple">
+<li><p><strong>When using libtrace in a RTOS application,</strong> the use of syncronization tools (such as semaphores and mutexes)
+are recomended to avoid corrupting dtc record data.</p></li>
 <li><p><strong>All maskable interrupts are blocked</strong> while the lock is held, including
 ones unrelated to libtrace, and with them the RTOS scheduler. libtrace keeps
 the section short (a debounce update and a copy of at most
