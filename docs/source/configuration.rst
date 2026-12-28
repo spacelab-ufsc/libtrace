@@ -83,9 +83,7 @@ predefined macros:
 No configuration is needed and there are no ``lock``/``unlock`` hooks in
 :c:type:`ltr_config_t`. Things to know when porting:
 
-.. I dont really know if this is a problem, so we can remove this section if necessary :)
-- **When using libtrace in a RTOS application,**    
-  the use of syncronization tools (such as semaphores and mutexes)
+- **When using libtrace in a RTOS application,** the use of syncronization tools (such as semaphores and mutexes)
   are recomended to avoid corrupting dtc record data.
 - **All maskable interrupts are blocked** while the lock is held, including
   ones unrelated to libtrace, and with them the RTOS scheduler. libtrace keeps
