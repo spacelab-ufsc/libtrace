@@ -6,9 +6,15 @@ Glossary (draft)
    :sorted:
 
    DTC
-      Diagnostic Trouble Code. An id for one fault condition (e.g.
+      Diagnostic Trouble Code. An ID for one fault condition (e.g.
       ``DTC_BATT_UNDERVOLT``). Each DTC has a static descriptor in the DTC
-      table.
+      frame table.
+
+   DTC Frame
+     Each unique DTC ID has its associate frame. This represent the header data of the DTC,
+     as well as the memory region from where DTC data will be retrieved when :c:func:`ltr_capture` is called;
+     See :doc:`api`.
+
 
    Report
       The application checks a condition and reports ``LTR_FAILED`` or
@@ -30,7 +36,7 @@ Glossary (draft)
 
    Event memory
       The non-volatile region where :term:`DTC records <DTC record>` are
-      stored. See :doc:`storage`.
+      stored in memory. See :doc:`storage`.
 
    DTC record
       A fixed-size entry in the :term:`event memory`. See :doc:`packet`.
@@ -42,3 +48,6 @@ Glossary (draft)
    Block
       The unit in which the :term:`event memory` is reclaimed when it is
       full. See :ref:`storage-blocks`.
+   
+   Media
+      Non-volatile memory that will be used to store the :term:`DTC records <DTC record>`.
